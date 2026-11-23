@@ -30,7 +30,9 @@ final class ArticleController extends AbstractController
 
     
     // Création d'un article
-    public function creer(Request $request, EntityManagerInterface $manager, Article $article): Response
+    // Création d'un article
+    #[Route('/nouveau', name: 'app_article2_new', methods: ['GET', 'POST'])]
+      public function nouveau(Request $request, EntityManagerInterface $manager): Response
     {
         $article = new Article();
         
@@ -39,7 +41,7 @@ final class ArticleController extends AbstractController
 
             ->add('titre')
             ->add('categorie')
-            ->add('images')
+           // ->add('images')
             ->add('date')
             ->add('auteur')
             ->add('prix')
@@ -54,20 +56,12 @@ final class ArticleController extends AbstractController
             $manager->persist($article);
             $manager->flush();
 
-            return $this->redirectToRoute('article_affichage', ['id' => $article->getId()]);
+            return $this->redirectToRoute('articles_index', ['id' => $article->getId()]);
         }
 
-        return $this->render('article/edit.html.twig', [
-            'form' => $form->createView(),
+        return $this->render('article/new.html.twig', [
             'article' => $article,
-        ]);
-    }
-    
-    // Affichage d'un article
-    public function afficher(Article $article): Response
-    {
-        return $this->render('article/affichage.html.twig', [
-            'article' => $article,
+            'form' => $form,
         ]);
     }
   
