@@ -35,6 +35,12 @@ articles_id:
     controller: App\Controller\ArticleController::afficher
     methods: GET
 
+articles_nouveau:
+    path: /articles/nouveau
+    controller: App\Controller\ArticleController::creer
+    methods: GET |POST
+
+
 enregistrement:
     path: /enregistrement
     controller: App\Controller\EnregistrementController::index
