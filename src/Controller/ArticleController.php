@@ -3,14 +3,25 @@
 namespace App\Controller;
 
 use App\Entity\Article;
+
+
 use App\Form\ArticleType;
 use App\Repository\ArticleRepository;
-
-use Doctrine\ORM\EntityManagerInterface;
+//use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\ObjectManager;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+
+
+use Symfony\Component\Form\FormBuilderInterface; 
+use Symfony\Component\OptionsResolver\OptionsResolver;
+
+use Symfony\Component\Form\Extension\Core\Type\DateType;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
+use Symfony\Component\Form\Extension\Core\Type\TextareaType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
 
     /********************************************** 
      * CREATION - EDITION DES ARTICLES
@@ -34,9 +45,9 @@ final class ArticleController extends AbstractController
             'article' => $article,
         ]);
     }
-
+  
     // Création d'un article
-    public function creer(Request $request, Article $article, EntityManagerInterface $manager)
+    public function creer(Request $request, ObjectManager $manager)
     {
         $article = new Article();
         
