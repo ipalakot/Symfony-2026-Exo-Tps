@@ -28,11 +28,10 @@ final class ArticleController extends AbstractController
         ]);
     }
 
-    
     // Création d'un article
-    // Création d'un article
-    #[Route('/nouveau', name: 'app_article2_new', methods: ['GET', 'POST'])]
-      public function nouveau(Request $request, EntityManagerInterface $manager): Response
+   // Création d'un article
+    //#[Route('/nouveau', name: 'app_article2_new', methods: ['GET', 'POST'])]
+      public function ajouter(Request $request, EntityManagerInterface $manager): Response
     {
         $article = new Article();
         
@@ -59,12 +58,10 @@ final class ArticleController extends AbstractController
             return $this->redirectToRoute('articles_index', ['id' => $article->getId()]);
         }
 
-        return $this->render('article/new.html.twig', [
+        return $this->render('article/nouveau.html.twig', [
             'article' => $article,
             'form' => $form,
         ]);
     }
-  
-
 
 }

@@ -30,16 +30,15 @@ articles_index:
     controller: App\Controller\ArticleController::index
     methods: GET
 
+articles_nouveau:
+    path: /articles/nouveau
+    controller: App\Controller\ArticleController::ajouter
+    methods: GET|POST
+
 articles_id:
     path: /articles/{id}
     controller: App\Controller\ArticleController::afficher
     methods: GET
-
-articles_nouveau:
-    path: /articles/nouveau
-    controller: App\Controller\ArticleController::creer
-    methods: GET |POST
-
 
 enregistrement:
     path: /enregistrement
