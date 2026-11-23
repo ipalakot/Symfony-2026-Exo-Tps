@@ -11,7 +11,10 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route('/article')]
+    /********************************************** 
+     * CREATION - EDITION DES ARTICLES
+     * **********************************************/
+    
 final class ArticleController extends AbstractController
 {
     // #[Route(name: 'article_index', methods: ['GET'])]

@@ -17,8 +17,7 @@ class MembreFixtures extends Fixture
         $faker = Factory::create('fr_FR');
         
         //Initialiser les données de l'entité Membre
-
-        for ($i = 0; $i < 15; $i++) {
+        for ($i = 0; $i < 50; $i++) {
             $membre = new Membre();
             $membre->setNoms($faker->lastName());
             $membre->setPrenoms($faker->firstName());
@@ -29,8 +28,7 @@ class MembreFixtures extends Fixture
         $manager->persist($membre);
         }
 
-        // Vous pouvez ajouter d'autres membres ici si nécessaire
-    
+        // Enregistrer dans BDD
         $manager->flush();
     }
 }
