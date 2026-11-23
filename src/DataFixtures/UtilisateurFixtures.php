@@ -12,9 +12,8 @@ class UtilisateurFixtures extends Fixture
     public function load(ObjectManager $manager): void
     {
     // Initialiser les données de l'entité Utilisateur
-
         //
-            for ($i = 0; $i< 14; $i++) {
+            for ($i = 0; $i< 50; $i++) {
             $utilisateur = new Utilisateur();
             $utilisateur->setNoms('Test');
             $utilisateur->setPrenoms('Test');

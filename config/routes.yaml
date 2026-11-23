@@ -31,12 +31,12 @@ enregistrement:
     methods: GET
 
 users:
-    path: /users
+    path: /utilisateurs
     controller: App\Controller\UserController::index
     methods: GET
 
 usersId:
-    path: /users/{id}
+    path: /utilisateurs/{id}
     controller: App\Controller\UserController::show
     methods: GET
 
