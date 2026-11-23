@@ -12,16 +12,8 @@
 {% block body %}
 	
 	
-	<!-- Section-->
-	<div class="container">
-		<hr/>
+	{{ form_start(form) }}
+    {{ form_widget(form) }}
+    <button class="btn">{{ button_label|default('Save') }}</button>
+{{ form_end(form) }}
 
-		{{ form_start(formCreatArticle) }}
-
-		{{ form_widget(formCreatArticle) }}
-
-		<button type="submit" class="btn btn-success">
-			enregistrer !
-		</button>
-	</br>
-</br></br>{{ form_end(formCreatArticle) }}{% endblock %}
