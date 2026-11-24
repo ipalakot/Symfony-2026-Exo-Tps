@@ -11,16 +11,10 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-
-
-    /********************************************** 
-     * CREATION - EDITION DES ARTICLES
-     * **********************************************/
-    
+#[Route('/article')]
 final class ArticleController extends AbstractController
 {
-    // Liste des articles
-    // // #[Route(name: 'article_index', methods: ['GET'])]
+   // #[Route(name: 'app_article_index', methods: ['GET'])]
     public function index(ArticleRepository $articleRepository): Response
     {
         return $this->render('article/index.html.twig', [
@@ -28,15 +22,51 @@ final class ArticleController extends AbstractController
         ]);
     }
 
-    // Création d'un article
-   // Création d'un article
-    //#[Route('/nouveau', name: 'app_article2_new', methods: ['GET', 'POST'])]
-      public function ajouter(Request $request, EntityManagerInterface $manager): Response
+    #[Route('/nouveau', name: 'article_nouveau', methods: ['GET', 'POST'])]
+    public function ajouter(Request $request, EntityManagerInterface $entityManager): Response
     {
         $article = new Article();
-        
-        $form = $this->createFormBuilder($article)
         //$form = $this->createForm(ArticleType::class, $article);
+        $form = $this->createFormBuilder($article)
+
+         ->add('titre')
+            ->add('categorie')
+           // ->add('images')
+            ->add('date')
+            ->add('auteur')
+            ->add('prix')
+            ->add('resume')
+            ->add('commentaire')
+            ->getForm();
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->persist($article);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('article_index', [], Response::HTTP_SEE_OTHER);
+        }
+
+        return $this->render('article/nouveau.html.twig', [
+            'article' => $article,
+            'form' => $form,
+        ]);
+    }
+
+    #[Route('/{id}', name: 'article_affichage', methods: ['GET'])]
+    public function afficher(Article $article): Response
+    {
+        return $this->render('article/affichage.html.twig', [
+            'article' => $article,
+        ]);
+    }
+
+    #[Route('/{id}/modifier', name: 'article_modif', methods: ['GET', 'POST'])]
+    public function modifier(Request $request, Article $article, EntityManagerInterface $entityManager): Response
+    {
+        //$form = $this->createForm(ArticleType::class, $article);
+        $form = $this->createFormBuilder($article)
 
             ->add('titre')
             ->add('categorie')
@@ -46,22 +76,31 @@ final class ArticleController extends AbstractController
             ->add('prix')
             ->add('resume')
             ->add('commentaire')
+        
             ->getForm();
-            
-        // 3. Intercepter la requête HTTP (remplit automatiquement $article)
+
         $form->handleRequest($request);
 
-        if ($form->isSubMitted() && $form->isValid()) {
-            $manager->persist($article);
-            $manager->flush();
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->flush();
 
-            return $this->redirectToRoute('articles_index', ['id' => $article->getId()]);
+            return $this->redirectToRoute('article_index', [], Response::HTTP_SEE_OTHER);
         }
 
-        return $this->render('article/nouveau.html.twig', [
+        return $this->render('article/modifier.html.twig', [
             'article' => $article,
             'form' => $form,
         ]);
     }
 
+    #[Route('/{id}', name: 'app_article_delete', methods: ['POST'])]
+    public function delete(Request $request, Article $article, EntityManagerInterface $entityManager): Response
+    {
+        if ($this->isCsrfTokenValid('delete'.$article->getId(), $request->getPayload()->getString('_token'))) {
+            $entityManager->remove($article);
+            $entityManager->flush();
+        }
+
+        return $this->redirectToRoute('app_article_index', [], Response::HTTP_SEE_OTHER);
+    }
 }
