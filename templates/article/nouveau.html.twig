@@ -10,13 +10,18 @@
 
 
 {% block body %}
+	    <div class="container">
 	
-	
-	<!-- Section-->
-	<div class="container">
-		<hr/>
+	{{ form_start(form) }}
+    {{ form_widget(form) }}
+    <button class="btn">{{ button_label|default('Save') }}</button>
+  {{ form_end(form) }}
+
+  </div>
+{% endblock%}
 
 
+<<<<<<< HEAD
 {{ form_start(form)}}
     <button class="btn">{{ button_label|default('enregistrer') }}</button>
 {{ form_end(form)}}
@@ -24,3 +29,6 @@
 
 .
 {% endblock %}
+=======
+
+>>>>>>> 47114e0cf67d4b68292d97b11770a08bd48409dc

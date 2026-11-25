@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Article{% endblock %}
+
+{% block body %}
+
+<!-- container -->
+    <div class="container">
+
+        <div class="example-wrapper">
+            <br> <br><br><br>
+            <h4>Article N°{{article.id}} </h4> 
+            
+            <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ article.id }}</td>
+            </tr>
+            <tr>
+                <th>Titre</th>
+                <td>{{ article.titre }}</td>
+            </tr>
+            <tr>
+                <th>Date</th>
+                <td>{{ article.date ? article.date|date('Y-m-d') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Categorie</th>
+                <td>{{ article.categorie }}</td>
+            </tr>
+            <tr>
+                <th>Auteur</th>
+                <td>{{ article.auteur }}</td>
+            </tr>
+            <tr>
+                <th>Prix</th>
+                <td>{{ article.prix }}</td>
+            </tr>
+            <tr>
+                <th>Resume</th>
+                <td>{{ article.resume }}</td>
+            </tr>
+            <tr>
+                <th>Commentaire</th>
+                <td>{{ article.commentaire }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+
+
+    <a href="{{ path('articles_index') }}">Liste des articles</a>
+            </div>
+    </div>
+
+{% endblock %}
