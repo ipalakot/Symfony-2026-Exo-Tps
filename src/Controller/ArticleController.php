@@ -3,34 +3,18 @@
 namespace App\Controller;
 
 use App\Entity\Article;
-
-
 use App\Form\ArticleType;
 use App\Repository\ArticleRepository;
-//use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\ObjectManager;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-
-use Symfony\Component\Form\FormBuilderInterface; 
-use Symfony\Component\OptionsResolver\OptionsResolver;
-
-use Symfony\Component\Form\Extension\Core\Type\DateType;
-use Symfony\Component\Form\Extension\Core\Type\SubmitType;
-use Symfony\Component\Form\Extension\Core\Type\TextareaType;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
-
-    /********************************************** 
-     * CREATION - EDITION DES ARTICLES
-     * **********************************************/
-    
+#[Route('/article')]
 final class ArticleController extends AbstractController
 {
-    // Liste des articles
-    // // #[Route(name: 'article_index', methods: ['GET'])]
+    #[Route(name: 'article_index', methods: ['GET'])]
     public function index(ArticleRepository $articleRepository): Response
     {
         return $this->render('article/index.html.twig', [
@@ -38,45 +22,80 @@ final class ArticleController extends AbstractController
         ]);
     }
 
-    // Affichage d'un article
-    public function afficher(Article $article): Response
+    #[Route('/enregistrement', name: 'article_enregistrement', methods: ['GET', 'POST'])]
+    public function new(Request $request, EntityManagerInterface $manager): Response
+    {
+        $article = new Article();
+        $article->setTitre('Artuicle N°1');
+        $article->setCategorie('Livre');
+        $article->setDate(new \DateTime());
+        $article->setAuteur('Benghassy');
+        $article->setPrix(12.2);
+        $article->setResume('JE FAIS UN PETIT RESUME');
+    $article->setCommentaire('BEST COMMENATIRE');
+    
+    $manager->persist($article);
+  
+    $manager->flush();
+
+        return $this->render('article/nouveau.html.twig', [
+            'article' => $article,
+            
+        ]);
+    }
+
+
+
+    #[Route('/enregistrement2', name: 'article_enregistrement2', methods: ['GET', 'POST'])]
+    public function new2(Request $request, EntityManagerInterface $manager): Response
+    {
+           
+        // 1 - Creer l'instance de l'objet Article
+        $article = new Article();
+        
+        // 2 - Creer le formulaire pour l'objet Article
+       $form = $this->createFormBuilder($article)
+                ->add('titre')
+                ->add('categorie')
+                ->add('date')
+                ->add('auteur')
+                ->add('prix')
+                ->add('resume')
+                ->add('commentaire')
+
+                
+                ->getForm();
+            
+        // 3. Intercepter la requête HTTP (remplit automatiquement $article)
+                $form->handleRequest($request);
+
+
+        // 4. Vérifier si le formulaire est soumis et valide
+        if ($form->isSubMitted() && $form->isValid()) {
+
+            // 5. Persister l'objet Article dans la base de données
+            $manager->persist($article);
+
+            // 6. Exécuter la requête SQL pour enregistrer l'article
+            $manager->flush();
+        }
+
+        // 7.  renvoyer le formulaire à la vue pour l'affichage
+        return $this->render('article/nouveau.html.twig', [
+            'article' => $article,
+            'form' => $form,
+        ]);
+    }
+
+
+
+    #[Route('/{id}', name: 'article_affichage', methods: ['GET'])]
+    public function show(Article $article): Response
     {
         return $this->render('article/affichage.html.twig', [
             'article' => $article,
+            'form' => $form,
         ]);
     }
-  
-    // Création d'un article
-    public function creer(Request $request, ObjectManager $manager)
-    {
-        $article = new Article();
-        
-        $form = $this->createFormBuilder($article)
-        //$form = $this->createForm(ArticleType::class, $article);
-            ->add('titre')
-            ->add('categorie')
-            ->add('images')
-            ->add('date')
-            ->add('auteur')
-            ->add('prix')
-            ->add('resume')
-            ->add('commentaire')
-            ->getForm();
-
-        $form->handleRequest($request);
-
-        if ($form->isSubMitted() && $form->isValid()) {
-            $manager->persist($article);
-            $manager->flush();
-
-            return $this->redirectToRoute('article_affichage', ['id' => $article->getId()]);
-        }
-
-        return $this->render('article/edit.html.twig', [
-            'formCreatArticle' => $form->createView(),
-            'article' => $article,
-        ]);
-    }
-
 
 }

@@ -28,18 +28,24 @@ apropos:
 articles_index:
     path: /articles
     controller: App\Controller\ArticleController::index
-    methods: GET
+    methods: GET 
 
 articles_id:
     path: /articles/{id}
     controller: App\Controller\ArticleController::afficher
     methods: GET
-
+    
 articles_nouveau:
     path: /articles/nouveau
-    controller: App\Controller\ArticleController::creer
+    controller: App\Controller\ArticleController::new
     methods: GET |POST
 
+
+
+articles_modif:
+    path: /articles/{id}/modif
+    controller: App\Controller\ArticleController::modifArticle
+    methods: GET|POST
 
 enregistrement:
     path: /enregistrement
