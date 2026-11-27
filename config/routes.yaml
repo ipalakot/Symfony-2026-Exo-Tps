@@ -30,7 +30,7 @@ articles_index:
     controller: App\Controller\ArticleController::index
     methods: GET 
 
-articles_nouveau:
+articles_enregistre:
     path: /articles/nouveau
     controller: App\Controller\ArticleController::ajouter
     methods: GET|POST
@@ -39,21 +39,6 @@ articles_id:
     path: /articles/{id}
     controller: App\Controller\ArticleController::afficher
     methods: GET
-<<<<<<< HEAD
-    
-articles_nouveau:
-    path: /articles/nouveau
-    controller: App\Controller\ArticleController::new
-    methods: GET |POST
-
-
-
-articles_modif:
-    path: /articles/{id}/modif
-    controller: App\Controller\ArticleController::modifArticle
-    methods: GET|POST
-=======
->>>>>>> 47114e0cf67d4b68292d97b11770a08bd48409dc
 
 enregistrement:
     path: /enregistrement

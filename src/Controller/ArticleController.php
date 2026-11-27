@@ -11,9 +11,10 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route('/article')]
+#[Route('/articles')]
 final class ArticleController extends AbstractController
 {
+    //Affichage de tous les articles
     #[Route(name: 'article_index', methods: ['GET'])]
     public function index(ArticleRepository $articleRepository): Response
     {
@@ -22,8 +23,9 @@ final class ArticleController extends AbstractController
         ]);
     }
 
-    #[Route('/enregistrement', name: 'article_enregistrement', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $manager): Response
+    //Creation d'un article Sans Formaulaire
+    #[Route('/creation', name: 'article_enregistrement', methods: ['GET', 'POST'])]
+    public function nouveau(Request $request, EntityManagerInterface $manager): Response
     {
         $article = new Article();
         $article->setTitre('Artuicle N°1');
@@ -44,10 +46,9 @@ final class ArticleController extends AbstractController
         ]);
     }
 
-
-
-    #[Route('/enregistrement2', name: 'article_enregistrement2', methods: ['GET', 'POST'])]
-    public function new2(Request $request, EntityManagerInterface $manager): Response
+    //Creation d'un article avec Formaulaire
+    #[Route('/creation2', name: 'article_enregistrement2', methods: ['GET', 'POST'])]
+    public function creattion(Request $request, EntityManagerInterface $manager): Response
     {
            
         // 1 - Creer l'instance de l'objet Article
@@ -63,7 +64,6 @@ final class ArticleController extends AbstractController
                 ->add('resume')
                 ->add('commentaire')
 
-                
                 ->getForm();
             
         // 3. Intercepter la requête HTTP (remplit automatiquement $article)
@@ -87,12 +87,44 @@ final class ArticleController extends AbstractController
         ]);
     }
 
-
-
+    //Affichage d'un article à partir de sons ID
     #[Route('/{id}', name: 'article_affichage', methods: ['GET'])]
     public function show(Article $article): Response
     {
         return $this->render('article/affichage.html.twig', [
+            'article' => $article,
+        ]);
+    }
+
+    //Modification d'un Article
+    #[Route('/{id}/edition', name: 'article_edition', methods: ['GET', 'POST'])]
+    public function edition(Request $request, Article $article, EntityManagerInterface $manager): Response
+    {
+                 
+    // 2 - Creer le formulaire pour l'objet Article
+       $form = $this->createFormBuilder($article)
+                ->add('titre')
+                ->add('categorie')
+                ->add('date')
+                ->add('auteur')
+                ->add('prix')
+                ->add('resume')
+                ->add('commentaire')
+
+                ->getForm();
+            
+    // 3. Intercepter la requête HTTP (remplit automatiquement $article)
+                $form->handleRequest($request);
+
+    // 4. Vérifier si le formulaire est soumis et valide
+        if ($form->isSubMitted() && $form->isValid()) {
+
+    // 6. Exécuter la requête SQL pour enregistrer l'article
+            $manager->flush();
+        }
+
+        // 7.  renvoyer le formulaire à la vue pour l'affichage
+        return $this->render('article/edition.html.twig', [
             'article' => $article,
             'form' => $form,
         ]);
