@@ -1,5 +1,62 @@
 {% extends 'base.html.twig' %}
 
+<<<<<<< HEAD
+{% block title  %}{{ parent() }} | liste des articles{% endblock %}
+
+{% block navigation %}  
+    {% include 'menu/menu.html.twig'%}
+{% endblock %}
+
+{% block body %}
+<br><br>
+
+
+<!-- container -->
+    <div class="container">
+
+        <div class="example-wrapper">
+            <br> <br><br><br>
+            <h4>Nos Articles </h4> 
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Id</th>
+                            <th>Titre</th>
+                            <th>Date</th>
+                            <th>Categorie</th>
+                            <th>Auteur</th>
+                            <th>Prix</th>
+                            <th>Resume</th>
+                            <th>Commentaire</th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for article in articles %}
+                        <tr>
+                            <td>{{ article.id }}</td>
+                            <td>{{ article.titre }}</td>
+                            <td>{{ article.date ? article.date|date('Y-m-d') : '' }}</td>
+                            <td>{{ article.categorie }}</td>
+                            <td>{{ article.auteur }}</td>
+                            <td>{{ article.prix }}</td>
+                            <td>{{ article.resume }}</td>
+                            <td>{{ article.commentaire }}</td>
+                            <td>
+                            
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="9">Aucun article pour le moment </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+    </div>
+
+=======
 {% block title %}Article index{% endblock %}
 
 {% block body %}
@@ -44,4 +101,5 @@
     </table>
 
     <a href="{{ path('app_article_new') }}">Create new</a>
+>>>>>>> 47114e0cf67d4b68292d97b11770a08bd48409dc
 {% endblock %}
