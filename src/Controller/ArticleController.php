@@ -87,7 +87,7 @@ final class ArticleController extends AbstractController
             return $this->redirectToRoute('article_index', [], Response::HTTP_SEE_OTHER);
         }
 
-        return $this->render('article/modifier.html.twig', [
+        return $this->render('article/.html.twig', [
             'article' => $article,
             'form' => $form,
         ]);
