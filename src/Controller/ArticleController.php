@@ -121,6 +121,8 @@ final class ArticleController extends AbstractController
 
     // 6. Exécuter la requête SQL pour enregistrer l'article
             $manager->flush();
+
+             return $this->redirectToRoute('article_index', [], Response::HTTP_SEE_OTHER);
         }
 
         // 7.  renvoyer le formulaire à la vue pour l'affichage
