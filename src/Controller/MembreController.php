@@ -24,35 +24,50 @@ final class MembreController extends AbstractController
     }
 
     // Affichage de Membre
-    // Ajout des membres
-
+    // Ajout de nouveaux membres
     #[Route('/nouveau', name: 'membres_nouveau', methods: ['GET', 'POST'])]
     public function nouveau(Request $request, EntityManagerInterface $entityManager): Response
     {
+        // 1 - Creer l'instance de l'objet Membre
         $membre = new Membre();
+
+        // 2 - Creer le formulaire pour l'objet Membre
         $form = $this->createFormBuilder($membre)
             ->add('noms')
             ->add('prenoms')
             ->add('fonction')
             ->add('datemploi')
+
+         // 3 - Recuperer les données du formulaire 
             ->getForm();
 
-
+       // 4 - Intercepter la requete du formulaire
         $form->handleRequest($request);
 
+        // 5 - Verifier si le formulaire est soumis et valide
         if ($form->isSubmitted() && $form->isValid()) {
+
+        // 6 - persist et flush de l'objet Membre
             $entityManager->persist($membre);
             $entityManager->flush();
 
             return $this->redirectToRoute('membres_index', [], Response::HTTP_SEE_OTHER);
         }
-
+        
+        // 7 - Afficher le formulaire dans la vue
         return $this->render('membre/nouveau.html.twig', [
             'membre' => $membre,
             'form' => $form,
         ]);
     }
     // Edition de Membre
+    #[Route('/{id}', name: 'membres_affichage', methods: ['GET'])]
+    public function afficher(Membre $membre): Response
+    {
+        return $this->render('membres/affiche.html.twig', [
+            'membre' => $membre,
+        ]);
+    }
 
 
     #[Route('/membre', name: 'app_membre')]
