@@ -4,8 +4,9 @@ namespace App\Controller;
 
 use App\Entity\Membre;
 use App\Repository\MembreRepository;
-
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -24,6 +25,33 @@ final class MembreController extends AbstractController
 
     // Affichage de Membre
     // Ajout des membres
+
+    #[Route('/nouveau', name: 'membres_nouveau', methods: ['GET', 'POST'])]
+    public function nouveau(Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $membre = new Membre();
+        $form = $this->createFormBuilder($membre)
+            ->add('noms')
+            ->add('prenoms')
+            ->add('fonction')
+            ->add('datemploi')
+            ->getForm();
+
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->persist($membre);
+            $entityManager->flush();
+
+            return $this->redirectToRoute('membres_index', [], Response::HTTP_SEE_OTHER);
+        }
+
+        return $this->render('membre/nouveau.html.twig', [
+            'membre' => $membre,
+            'form' => $form,
+        ]);
+    }
     // Edition de Membre
 
 
