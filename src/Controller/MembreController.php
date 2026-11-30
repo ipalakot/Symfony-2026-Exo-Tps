@@ -23,9 +23,7 @@ final class MembreController extends AbstractController
         ]);
     }
 
-    // Affichage de Membre
     // Ajout des membres
-
     #[Route('/nouveau', name: 'membres_nouveau', methods: ['GET', 'POST'])]
     public function nouveau(Request $request, EntityManagerInterface $entityManager): Response
     {
@@ -36,7 +34,6 @@ final class MembreController extends AbstractController
             ->add('fonction')
             ->add('datemploi')
             ->getForm();
-
 
         $form->handleRequest($request);
 
@@ -52,7 +49,18 @@ final class MembreController extends AbstractController
             'form' => $form,
         ]);
     }
+    
+    // Affichage de Membre N°ID
+     #[Route('/{id}', name: 'membres_details', methods: ['GET'])]
+    public function afficher(Membre $membre): Response
+    {
+        return $this->render('membre/affichage.html.twig', [
+            'membre' => $membre,
+        ]);
+    }
+
     // Edition de Membre
+
 
 
     #[Route('/membre', name: 'app_membre')]

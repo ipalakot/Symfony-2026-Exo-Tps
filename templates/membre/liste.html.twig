@@ -43,7 +43,8 @@
                 <td>{{ membre.fonction }}</td>
                 <td>{{ membre.datemploi ? membre.datemploi|date('Y-m-d') : '' }}</td>
                 <td>
-
+                    <a href="{{ path('app_membres_show', {'id': membre.id}) }}">show</a>
+                    <a href="{{ path('app_membres_edit', {'id': membre.id}) }}">edit</a>
                 </td>
             </tr>
         {% else %}

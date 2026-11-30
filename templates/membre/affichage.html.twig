@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ parent() }} Membre{% endblock %}
+
+{% block navigation %}  
+    {% include 'menu/menu.html.twig'%}
+{% endblock %}
+
+
+{% block brand %}   
+	{{ parent() }} membres
+    <hr style="width:100%; height:1px; background-color:#1B4F72 ">
+{% endblock %}
+
+
+{% block body %}
+
+<!-- container -->
+    <div class="container">
+
+        <div class="example-wrapper">
+        <br><br></h5><br><br><br><br>
+        {# Boucle For sur la list edes Etudiants du Controller MembreController #}
+        <h5> <u> Liste des Membres 2 </u> 
+            
+           <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ membre.id }}</td>
+            </tr>
+            <tr>
+                <th>Noms</th>
+                <td>{{ membre.noms }}</td>
+            </tr>
+            <tr>
+                <th>Prenoms</th>
+                <td>{{ membre.prenoms }}</td>
+            </tr>
+            <tr>
+                <th>Fonction</th>
+                <td>{{ membre.fonction }}</td>
+            </tr>
+            <tr>
+                <th>Datemploi</th>
+                <td>{{ membre.datemploi ? membre.datemploi|date('Y-m-d') : '' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+        </div>
+    </div>
+
+
+
+
+{% endblock %}
