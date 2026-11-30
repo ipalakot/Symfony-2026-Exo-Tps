@@ -31,7 +31,7 @@
                 <th>Prenoms</th>
                 <th>Fonction</th>
                 <th>Datemploi</th>
-                <th>actions</th>
+
             </tr>
         </thead>
         <tbody>
@@ -42,10 +42,7 @@
                 <td>{{ membre.prenoms }}</td>
                 <td>{{ membre.fonction }}</td>
                 <td>{{ membre.datemploi ? membre.datemploi|date('Y-m-d') : '' }}</td>
-                <td>
-                    <a href="{{ path('app_membres_show', {'id': membre.id}) }}">show</a>
-                    <a href="{{ path('app_membres_edit', {'id': membre.id}) }}">edit</a>
-                </td>
+
             </tr>
         {% else %}
             <tr>
