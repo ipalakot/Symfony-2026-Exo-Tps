@@ -3,9 +3,11 @@
 namespace App\Controller;
 
 use App\Entity\Article;
+use App\Entity\Membre;
 use App\Form\ArticleType;
 use App\Repository\ArticleRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -59,7 +61,12 @@ final class ArticleController extends AbstractController
                 ->add('titre')
                 ->add('categorie')
                 ->add('date')
-                ->add('auteur', )
+                ->add('auteur', EntityType::class, [
+                    'class' => Membre::class,
+                    'choice_label' => "function (Membre $membre) {
+                        return $membre->getNoms() . ' ' . $membre->getPrenoms();
+                    },"
+                ])
                 ->add('prix')
                 ->add('resume')
                 ->add('commentaire')
@@ -78,8 +85,6 @@ final class ArticleController extends AbstractController
 
             // 6. Exécuter la requête SQL pour enregistrer l'article
             $manager->flush();
-
-             return $this->redirectToRoute('articles_index', [], Response::HTTP_SEE_OTHER);
         }
 
         // 7.  renvoyer le formulaire à la vue pour l'affichage
