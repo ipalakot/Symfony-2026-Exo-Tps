@@ -24,8 +24,8 @@ final class ArticleController extends AbstractController
     }
 
     //Creation d'un article Sans Formaulaire
-    #[Route('/creation', name: 'article_enregistrement', methods: ['GET', 'POST'])]
-    public function nouveau(Request $request, EntityManagerInterface $manager): Response
+    #[Route('/nouveau', name: 'article_enregistrement', methods: ['GET', 'POST'])]
+    public function creer(Request $request, EntityManagerInterface $manager): Response
     {
         $article = new Article();
         $article->setTitre('Artuicle N°1');
@@ -47,8 +47,8 @@ final class ArticleController extends AbstractController
     }
 
     //Creation d'un article avec Formaulaire
-    #[Route('/creation2', name: 'article_enregistrement2', methods: ['GET', 'POST'])]
-    public function creattion(Request $request, EntityManagerInterface $manager): Response
+    #[Route('/ajout', name: 'article_enregistrement2', methods: ['GET', 'POST'])]
+    public function ajouter(Request $request, EntityManagerInterface $manager): Response
     {
            
         // 1 - Creer l'instance de l'objet Article
@@ -98,7 +98,7 @@ final class ArticleController extends AbstractController
 
     //Modification d'un Article
     #[Route('/{id}/edition', name: 'article_edition', methods: ['GET', 'POST'])]
-    public function edition(Request $request, Article $article, EntityManagerInterface $manager): Response
+    public function editer(Request $request, Article $article, EntityManagerInterface $manager): Response
     {
                  
     // 2 - Creer le formulaire pour l'objet Article

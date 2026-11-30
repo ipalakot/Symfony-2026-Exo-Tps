@@ -39,16 +39,13 @@ final class MembreController extends AbstractController
 
         return $this->render('Membre/membreMoyenne.html.twig',
         ['etudiants' => $etudiants]
-        );
-
-    
+        );    
     }
 
     public function membreId(): Response
     {
         return $this->redirectToRoute('app_membre');
     }
-
     
     public function membreSalarie(MembreRepository $membreRepository): Response
     {
