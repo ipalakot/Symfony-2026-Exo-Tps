@@ -1,0 +1,4 @@
+Entity Categorie:
+ - titre ((string))
+ - description ((text))
+ 
