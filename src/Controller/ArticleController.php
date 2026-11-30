@@ -63,9 +63,7 @@ final class ArticleController extends AbstractController
                 ->add('date')
                 ->add('auteur', EntityType::class, [
                     'class' => Membre::class,
-                    'choice_label' => "function (Membre $membre) {
-                        return $membre->getNoms() . ' ' . $membre->getPrenoms();
-                    },"
+                    'choice_label' => "noms",
                 ])
                 ->add('prix')
                 ->add('resume')
