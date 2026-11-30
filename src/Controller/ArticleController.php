@@ -59,7 +59,7 @@ final class ArticleController extends AbstractController
                 ->add('titre')
                 ->add('categorie')
                 ->add('date')
-                ->add('auteur')
+                ->add('auteur', )
                 ->add('prix')
                 ->add('resume')
                 ->add('commentaire')
