@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Article{% endblock %}
+
+{% block navigation %}
+	<br><br><br<br><br>
+  {% include 'menu/menu.html.twig'%}
+{% endblock%}
+
+
+
+{% block body %}
+	    <div class="container">
+	
+	{{ form_start(form) }}
+    {{ form_widget(form) }}
+    <button class="btn">{{ button_label|default('Save') }}</button>
+  {{ form_end(form) }}
+
+  </div>
+{% endblock%}
+
+

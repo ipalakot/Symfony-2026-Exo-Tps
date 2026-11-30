@@ -25,24 +25,44 @@ apropos:
     controller: App\Controller\HomeController::apropos
     methods: GET
 
+articles_index:
+    path: /articles
+    controller: App\Controller\ArticleController::index
+    methods: GET 
+
+articles_enregistre:
+    path: /article/nouveau
+    controller: App\Controller\ArticleController::ajouter
+    methods: GET|POST
+
+articles_id:
+    path: /article/{id}
+    controller: App\Controller\ArticleController::afficher
+    methods: GET
+
 enregistrement:
     path: /enregistrement
     controller: App\Controller\EnregistrementController::index
     methods: GET
 
 users:
-    path: /users
+    path: /utilisateurs
     controller: App\Controller\UserController::index
     methods: GET
 
 usersId:
-    path: /users/{id}
+    path: /utilisateurs/{id}
     controller: App\Controller\UserController::show
     methods: GET
 
 membre:
     path: /membre
     controller: App\Controller\MembreController::index
+    methods: GET
+
+membre-salarie:
+    path: /membre/salarie
+    controller: App\Controller\MembreController::membreSalarie
     methods: GET
 
 membreMoyenne:
