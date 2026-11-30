@@ -35,6 +35,10 @@ class Article
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $commentaire = null;
 
+    #[ORM\ManyToOne(inversedBy: 'articles')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Membre $auteur = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -120,6 +124,18 @@ class Article
     public function setCommentaire(?string $commentaire): static
     {
         $this->commentaire = $commentaire;
+
+        return $this;
+    }
+
+    public function getAuteur(): ?Membre
+    {
+        return $this->auteur;
+    }
+
+    public function setAuteur(?Membre $auteur): static
+    {
+        $this->auteur = $auteur;
 
         return $this;
     }
