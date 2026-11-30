@@ -23,8 +23,8 @@ class Article
     #[ORM\Column(length: 255)]
     private ?string $categorie = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $auteur = null;
+    /*#[ORM\Column(length: 255)]
+    private ?string $auteur = null;*/
 
     #[ORM\Column]
     private ?float $prix = null;
@@ -76,7 +76,7 @@ class Article
         return $this;
     }
 
-    public function getAuteur(): ?string
+    /*public function getAuteur(): ?string
     {
         return $this->auteur;
     }
@@ -86,7 +86,7 @@ class Article
         $this->auteur = $auteur;
 
         return $this;
-    }
+    }*/ 
 
     public function getPrix(): ?float
     {
