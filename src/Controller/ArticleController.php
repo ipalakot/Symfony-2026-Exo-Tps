@@ -112,7 +112,7 @@ final class ArticleController extends AbstractController
                 ->add('commentaire')
 
                 ->getForm();
-            
+    
     // 3. Intercepter la requête HTTP (remplit automatiquement $article)
                 $form->handleRequest($request);
 
