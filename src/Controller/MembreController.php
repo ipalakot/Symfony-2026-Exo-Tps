@@ -9,8 +9,24 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
+#[Route('/membres')]
+
 final class MembreController extends AbstractController
 {
+    // Liste des Membres
+    #[Route(name: 'membres_index', methods: ['GET'])]
+    public function liste(MembreRepository $membreRepository): Response
+    {
+        return $this->render('membre/liste.html.twig', [
+            'membres' => $membreRepository->findAll(),
+        ]);
+    }
+
+    // Affichage de Membre
+    // Ajout des membres
+    // Edition de Membre
+
+
     #[Route('/membre', name: 'app_membre')]
     public function index(): Response
     {
