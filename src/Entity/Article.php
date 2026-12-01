@@ -20,9 +20,11 @@ class Article
     #[ORM\Column(type: Types::DATE_MUTABLE)]
     private ?\DateTime $date = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $categorie = null;
-
+    /*
+        #[ORM\Column(length: 255)]
+        private ?string $categorie = null;
+    */
+        
     /*#[ORM\Column(length: 255)]
     private ?string $auteur = null;*/
 
@@ -38,6 +40,10 @@ class Article
     #[ORM\ManyToOne(inversedBy: 'articles')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Membre $auteur = null;
+
+    #[ORM\ManyToOne(inversedBy: 'articles')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Categorie $categorie = null;
 
     public function getId(): ?int
     {
@@ -68,6 +74,7 @@ class Article
         return $this;
     }
 
+    /*
     public function getCategorie(): ?string
     {
         return $this->categorie;
@@ -78,7 +85,7 @@ class Article
         $this->categorie = $categorie;
 
         return $this;
-    }
+    }*/
 
     /*public function getAuteur(): ?string
     {
@@ -136,6 +143,18 @@ class Article
     public function setAuteur(?Membre $auteur): static
     {
         $this->auteur = $auteur;
+
+        return $this;
+    }
+
+    public function getCategorie(): ?Categorie
+    {
+        return $this->categorie;
+    }
+
+    public function setCategorie(?Categorie $categorie): static
+    {
+        $this->categorie = $categorie;
 
         return $this;
     }
