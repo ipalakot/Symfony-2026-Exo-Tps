@@ -1,6 +1,12 @@
+<<<<<<< HEAD
 TAF
 1) Entity Categorie:
     - titre ((string))
+=======
+Travail A Faire
+1) Entity Categorie:
+    - intitlé ((string))
+>>>>>>> entity_rel
     - description ((text))
 2) Methods:
     - index()
@@ -8,5 +14,10 @@ TAF
     - editer()
 3) Relation
     -Article -> categories
+<<<<<<< HEAD
 
 4) Menu categire
+=======
+4) Menu categire
+5) Pusher
+>>>>>>> entity_rel
