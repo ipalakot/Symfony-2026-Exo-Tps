@@ -33,10 +33,10 @@ class Article
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $resume = null;
-
+/*
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $commentaire = null;
-
+*/
     #[ORM\ManyToOne(inversedBy: 'articles')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Membre $auteur = null;
@@ -122,7 +122,7 @@ class Article
 
         return $this;
     }
-
+/*
     public function getCommentaire(): ?string
     {
         return $this->commentaire;
@@ -135,6 +135,7 @@ class Article
         return $this;
     }
 
+*/
     public function getAuteur(): ?Membre
     {
         return $this->auteur;

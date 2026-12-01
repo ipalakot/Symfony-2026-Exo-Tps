@@ -72,7 +72,7 @@ final class ArticleController extends AbstractController
                 ])
                 ->add('prix')
                 ->add('resume')
-                ->add('commentaire')
+                //->add('commentaire')
 
                 ->getForm();
             
