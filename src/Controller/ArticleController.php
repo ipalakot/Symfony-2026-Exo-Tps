@@ -1,0 +1,143 @@
+<?php
+
+namespace App\Controller;
+
+use App\Entity\Article;
+use App\Entity\Membre;
+use App\Form\ArticleType;
+use App\Repository\ArticleRepository;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+
+#[Route('/articles')]
+final class ArticleController extends AbstractController
+{
+    //Affichage de tous les articles
+    #[Route(name: 'article_index', methods: ['GET'])]
+    public function index(ArticleRepository $articleRepository): Response
+    {
+        return $this->render('article/index.html.twig', [
+            'articles' => $articleRepository->findAll(),
+        ]);
+    }
+
+    //Creation d'un article Sans Formaulaire
+    #[Route('/nouveau', name: 'article_enregistrement', methods: ['GET', 'POST'])]
+    public function creer(Request $request, EntityManagerInterface $manager): Response
+    {
+        $article = new Article();
+        $article->setTitre('Artuicle N°1');
+        $article->setCategorie('Livre');
+        $article->setDate(new \DateTime());
+        $article->setAuteur('Benghassy');
+        $article->setPrix(12.2);
+        $article->setResume('JE FAIS UN PETIT RESUME');
+    $article->setCommentaire('BEST COMMENATIRE');
+    
+    $manager->persist($article);
+  
+    $manager->flush();
+
+        return $this->render('article/nouveau.html.twig', [
+            'article' => $article,
+            
+        ]);
+    }
+
+    //Creation d'un article avec Formaulaire
+    #[Route('/ajout', name: 'article_enregistrement2', methods: ['GET', 'POST'])]
+    public function ajouter(Request $request, EntityManagerInterface $manager): Response
+    {
+           
+        // 1 - Creer l'instance de l'objet Article
+        $article = new Article();
+        
+        // 2 - Creer le formulaire pour l'objet Article
+       $form = $this->createFormBuilder($article)
+                ->add('titre')
+                ->add('categorie')
+                ->add('date')
+                ->add('auteur', EntityType::class, [
+                    'class' => Membre::class,
+                    'choice_label' => "noms",
+                ])
+                ->add('prix')
+                ->add('resume')
+                ->add('commentaire')
+
+                ->getForm();
+            
+        // 3. Intercepter la requête HTTP (remplit automatiquement $article)
+                $form->handleRequest($request);
+
+
+        // 4. Vérifier si le formulaire est soumis et valide
+        if ($form->isSubMitted() && $form->isValid()) {
+
+            // 5. Persister l'objet Article dans la base de données
+            $manager->persist($article);
+
+            // 6. Exécuter la requête SQL pour enregistrer l'article
+            $manager->flush();
+            
+             return $this->redirectToRoute('article_index', [], Response::HTTP_SEE_OTHER);
+        }
+
+        // 7.  renvoyer le formulaire à la vue pour l'affichage
+        return $this->render('article/nouveau.html.twig', [
+            'article' => $article,
+            'form' => $form,
+        ]);
+    }
+
+    //Affichage d'un article à partir de sons ID
+    #[Route('/{id}', name: 'article_affichage', methods: ['GET'])]
+    public function show(Article $article): Response
+    {
+        return $this->render('article/affichage.html.twig', [
+            'article' => $article,
+        ]);
+    }
+
+    //Modification d'un Article
+    #[Route('/{id}/edition', name: 'article_edition', methods: ['GET', 'POST'])]
+    public function editer(Request $request, Article $article, EntityManagerInterface $manager): Response
+    {
+                 
+    // 2 - Creer le formulaire pour l'objet Article
+       $form = $this->createFormBuilder($article)
+                ->add('titre')
+                ->add('categorie')
+                ->add('date')
+                ->add('auteur')
+                ->add('prix')
+                ->add('resume')
+                ->add('commentaire')
+
+                ->getForm();
+    
+    // 3. Intercepter la requête HTTP (remplit automatiquement $article)
+                $form->handleRequest($request);
+
+    // 4. Vérifier si le formulaire est soumis et valide
+        if ($form->isSubMitted() && $form->isValid()) {
+
+    // 6. Exécuter la requête SQL pour enregistrer l'article
+            $manager->flush();
+
+             return $this->redirectToRoute('article_index', [], Response::HTTP_SEE_OTHER);
+        }
+
+        // 7.  renvoyer le formulaire à la vue pour l'affichage
+        return $this->render('article/edition.html.twig', [
+            'article' => $article,
+            'form' => $form,
+        ]);
+    }
+
+
+}
