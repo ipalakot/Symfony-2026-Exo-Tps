@@ -2,27 +2,25 @@
 
 namespace App\Form;
 
-use App\Entity\Membre;
+use App\Entity\Categorie;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-class MembreType extends AbstractType
+class CategorieType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('noms')
-            ->add('prenoms')
-            ->add('fonction')
-            ->add('datemploi')
+            ->add('intitule')
+            ->add('description')
         ;
     }
 
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
-            'data_class' => Membre::class,
+            'data_class' => Categorie::class,
         ]);
     }
 }

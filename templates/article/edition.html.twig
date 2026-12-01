@@ -1,22 +1,22 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Article{% endblock %}
+{% block title  %}{{ parent() }} | Modification {% endblock %}
 
-{% block navigation %}
-	<br><br><br<br><br>
-  {% include 'menu/menu.html.twig'%}
-{% endblock%}
+{% block navigation %}  
+    {% include 'menu/menu.html.twig'%}
+{% endblock %}
 
 {% block body %}
-<br><br><br><br>
-	    <div class="container">
+    
+
+ <div class="container">
 	
 	{{ form_start(form) }}
+    <br><br><br><br>
+<h3><strong><u>Modification de l'article {{article.id}} </u></strong></h3>
     {{ form_widget(form) }}
-    <button class="btn">{{ button_label|default('Save') }}</button>
+    <button class="btn">{{ button_label|default('Modifier') }}</button>
   {{ form_end(form) }}
 
   </div>
-{% endblock%}
-
-
+{% endblock %}

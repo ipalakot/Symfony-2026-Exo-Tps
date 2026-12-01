@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Article;
 use App\Entity\Membre;
+use App\Entity\Categorie;
 use App\Form\ArticleType;
 use App\Repository\ArticleRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -59,7 +60,11 @@ final class ArticleController extends AbstractController
         // 2 - Creer le formulaire pour l'objet Article
        $form = $this->createFormBuilder($article)
                 ->add('titre')
-                ->add('categorie')
+                //->add('categorie')
+                ->add('categorie', EntityType::class, [
+                    'class' => Categorie::class,
+                    'choice_label' => "intitule",
+                ])
                 ->add('date')
                 ->add('auteur', EntityType::class, [
                     'class' => Membre::class,
@@ -83,8 +88,8 @@ final class ArticleController extends AbstractController
 
             // 6. Exécuter la requête SQL pour enregistrer l'article
             $manager->flush();
-            
-             return $this->redirectToRoute('article_index', [], Response::HTTP_SEE_OTHER);
+
+            return $this->redirectToRoute('article_index', [], Response::HTTP_SEE_OTHER);
         }
 
         // 7.  renvoyer le formulaire à la vue pour l'affichage
@@ -113,7 +118,10 @@ final class ArticleController extends AbstractController
                 ->add('titre')
                 ->add('categorie')
                 ->add('date')
-                ->add('auteur')
+                ->add('auteur', EntityType::class, [
+                    'class' => Membre::class,
+                    'choice_label' => "noms",
+                ])
                 ->add('prix')
                 ->add('resume')
                 ->add('commentaire')
@@ -138,6 +146,4 @@ final class ArticleController extends AbstractController
             'form' => $form,
         ]);
     }
-
-
 }

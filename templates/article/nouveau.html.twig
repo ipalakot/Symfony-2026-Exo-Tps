@@ -3,18 +3,21 @@
 {% block title %}Article{% endblock %}
 
 {% block navigation %}
-	<br><br><br<br><br>
+	
   {% include 'menu/menu.html.twig'%}
+
 {% endblock%}
 
 
 
 {% block body %}
 	    <div class="container">
-	
 	{{ form_start(form) }}
+    <br><br><br><br><br>
+<h3><strong><u>Enregistrement d'un article </u></strong></h3>
+
     {{ form_widget(form) }}
-    <button class="btn">{{ button_label|default('Save') }}</button>
+    <button class="btn">{{ button_label|default('Enregistrer') }}</button>
   {{ form_end(form) }}
 
   </div>

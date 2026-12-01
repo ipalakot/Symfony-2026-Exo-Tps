@@ -9,8 +9,8 @@
     <div class="container">
 
         <div class="example-wrapper">
-            <br> <br><br><br>
-            <h4>Article N°{{article.id}} </h4> 
+            <br> <br><br><br><br><br><br>
+            <h3>Article N°{{article.id}} </h3> 
             
             <table class="table">
         <tbody>
@@ -32,7 +32,7 @@
             </tr>
             <tr>
                 <th>Auteur</th>
-                <td>{{ article.auteur }}</td>
+                <td>{{ article.auteur.noms }} {{ article.auteur.prenoms }} </td>
             </tr>
             <tr>
                 <th>Prix</th>
