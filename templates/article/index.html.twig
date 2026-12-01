@@ -29,7 +29,7 @@
                             <td>{{ article.id }}</td>
                             <td>{{ article.titre }}</td>
                             <td>{{ article.date ? article.date|date('Y-m-d') : '' }}</td>
-                            <td>{{ article.categorie }}</td>
+                            <td>{{ article.categorie.intitule }}</td>
                             <td>{{ article.auteur.noms }} {{ article.auteur.prenoms }}</td>
                             <td>{{ article.prix }}</td>
                             <td>{{ article.resume }}</td>
