@@ -2,11 +2,13 @@ TAF
 1) Entity Categorie:
     - titre ((string))
     - description ((text))
-2) Methods:
+    - image (string)
+2) Methods: 
+    CategorieController
     - index()
     - ajouter()
     - editer()
 3) Relation
     -Article -> categories
-
 4) Menu categire
+    categories

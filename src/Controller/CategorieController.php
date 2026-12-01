@@ -31,6 +31,7 @@ final class CategorieController extends AbstractController
         $form = $this->createFormBuilder($categorie)
                     ->add('intitule')
                     ->add('description')
+                    ->add('image')
                     ->getForm();
                     
         $form->handleRequest($request);

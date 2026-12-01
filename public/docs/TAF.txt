@@ -1,23 +1,16 @@
-<<<<<<< HEAD
-TAF
-1) Entity Categorie:
-    - titre ((string))
-=======
 Travail A Faire
-1) Entity Categorie:
+1) Entity Commentaire:
+    - auteur (string)
     - intitlé ((string))
->>>>>>> entity_rel
-    - description ((text))
+    -date de creation (date)
+
 2) Methods:
     - index()
     - ajouter()
     - editer()
+
 3) Relation
     -Article -> categories
-<<<<<<< HEAD
 
 4) Menu categire
-=======
-4) Menu categire
 5) Pusher
->>>>>>> entity_rel
