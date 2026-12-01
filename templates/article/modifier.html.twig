@@ -7,11 +7,13 @@
 {% endblock %}
 
 {% block body %}
-    <h1>Edit Article</h1>
+    
 
  <div class="container">
 	
 	{{ form_start(form) }}
+    <br><br><br><br><br>  <br><br><br><br><br>
+<h3><strong><u>Modification de l'article {{article.id}} </u></strong></h3>
     {{ form_widget(form) }}
     <button class="btn">{{ button_label|default('Update') }}</button>
   {{ form_end(form) }}

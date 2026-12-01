@@ -83,8 +83,8 @@ final class ArticleController extends AbstractController
 
             // 6. Exécuter la requête SQL pour enregistrer l'article
             $manager->flush();
-            
-             return $this->redirectToRoute('article_index', [], Response::HTTP_SEE_OTHER);
+
+            return $this->redirectToRoute('article_index', [], Response::HTTP_SEE_OTHER);
         }
 
         // 7.  renvoyer le formulaire à la vue pour l'affichage
@@ -113,7 +113,10 @@ final class ArticleController extends AbstractController
                 ->add('titre')
                 ->add('categorie')
                 ->add('date')
-                ->add('auteur')
+                ->add('auteur', EntityType::class, [
+                    'class' => Membre::class,
+                    'choice_label' => "noms",
+                ])
                 ->add('prix')
                 ->add('resume')
                 ->add('commentaire')
@@ -138,6 +141,4 @@ final class ArticleController extends AbstractController
             'form' => $form,
         ]);
     }
-
-
 }
