@@ -4,19 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-<<<<<<< HEAD
-<<<<<<< HEAD
-    "content-hash": "72466b68b12435205ee454e4d306698f",
-=======
-<<<<<<< HEAD
-    "content-hash": "41309495cf088948affeddd39160a5ef",
-=======
     "content-hash": "da10d9528f080dd2d85bee72053abddb",
->>>>>>> 47114e0cf67d4b68292d97b11770a08bd48409dc
->>>>>>> d9ea8ff7b51c9e584f45055b0663f532a5226b74
-=======
-    "content-hash": "da10d9528f080dd2d85bee72053abddb",
->>>>>>> entity_rel
     "packages": [
         {
             "name": "doctrine/collections",
@@ -799,23 +787,7 @@
         },
         {
             "name": "doctrine/migrations",
-<<<<<<< HEAD
-<<<<<<< HEAD
-            "version": "3.9.8",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/doctrine/migrations.git",
-                "reference": "eb0b9ce3f999d720fa73037bbd06977ea34b76a0"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/doctrine/migrations/zipball/eb0b9ce3f999d720fa73037bbd06977ea34b76a0",
-                "reference": "eb0b9ce3f999d720fa73037bbd06977ea34b76a0",
-=======
-            "version": "3.9.9",
-=======
             "version": "3.10.0",
->>>>>>> entity_rel
             "source": {
                 "type": "git",
                 "url": "https://github.com/doctrine/migrations.git",
@@ -823,14 +795,8 @@
             },
             "dist": {
                 "type": "zip",
-<<<<<<< HEAD
-                "url": "https://api.github.com/repos/doctrine/migrations/zipball/5749e371aa864ce6578a8fa9167e5aa6e676ba6f",
-                "reference": "5749e371aa864ce6578a8fa9167e5aa6e676ba6f",
->>>>>>> d9ea8ff7b51c9e584f45055b0663f532a5226b74
-=======
                 "url": "https://api.github.com/repos/doctrine/migrations/zipball/46f6d36c55f0ae64da7e47f7bd49396b5f3cd5ae",
                 "reference": "46f6d36c55f0ae64da7e47f7bd49396b5f3cd5ae",
->>>>>>> entity_rel
                 "shasum": ""
             },
             "require": {
@@ -904,15 +870,7 @@
             ],
             "support": {
                 "issues": "https://github.com/doctrine/migrations/issues",
-<<<<<<< HEAD
-<<<<<<< HEAD
-                "source": "https://github.com/doctrine/migrations/tree/3.9.8"
-=======
-                "source": "https://github.com/doctrine/migrations/tree/3.9.9"
->>>>>>> d9ea8ff7b51c9e584f45055b0663f532a5226b74
-=======
                 "source": "https://github.com/doctrine/migrations/tree/3.10.0"
->>>>>>> entity_rel
             },
             "funding": [
                 {
@@ -928,15 +886,7 @@
                     "type": "tidelift"
                 }
             ],
-<<<<<<< HEAD
-<<<<<<< HEAD
-            "time": "2026-10-04T12:35:58+00:00"
-=======
-            "time": "2026-11-22T11:20:36+00:00"
->>>>>>> d9ea8ff7b51c9e584f45055b0663f532a5226b74
-=======
             "time": "2026-11-24T20:17:44+00:00"
->>>>>>> entity_rel
         },
         {
             "name": "doctrine/orm",
@@ -3567,17 +3517,6 @@
             "time": "2026-10-28T09:35:49+00:00"
         },
         {
-<<<<<<< HEAD
-            "name": "symfony/polyfill-php85",
-            "version": "v1.44.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/symfony/polyfill-php85.git",
-                "reference": "94c794cb5ba51784bc259f11e9f128593297d8dc"
-            },
-            "dist": {
-                "type": "zip",
-=======
             "name": "symfony/polyfill-php83",
             "version": "v1.43.0",
             "source": {
@@ -3667,7 +3606,6 @@
             },
             "dist": {
                 "type": "zip",
->>>>>>> d9ea8ff7b51c9e584f45055b0663f532a5226b74
                 "url": "https://api.github.com/repos/symfony/polyfill-php85/zipball/94c794cb5ba51784bc259f11e9f128593297d8dc",
                 "reference": "94c794cb5ba51784bc259f11e9f128593297d8dc",
                 "shasum": ""
@@ -5370,8 +5308,6 @@
     ],
     "packages-dev": [
         {
-<<<<<<< HEAD
-=======
             "name": "clue/ndjson-react",
             "version": "v1.3.0",
             "source": {
@@ -6002,16 +5938,16 @@
         },
         {
             "name": "fidry/cpu-core-counter",
-            "version": "1.4.1",
+            "version": "1.5.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/theofidry/cpu-core-counter.git",
-                "reference": "d384a7d0d6e67aa497327260ca95023e92dc2032"
+                "reference": "89ae8704b52a5a762789503878ed632fc172b3cc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/theofidry/cpu-core-counter/zipball/d384a7d0d6e67aa497327260ca95023e92dc2032",
-                "reference": "d384a7d0d6e67aa497327260ca95023e92dc2032",
+                "url": "https://api.github.com/repos/theofidry/cpu-core-counter/zipball/89ae8704b52a5a762789503878ed632fc172b3cc",
+                "reference": "89ae8704b52a5a762789503878ed632fc172b3cc",
                 "shasum": ""
             },
             "require": {
@@ -6052,7 +5988,7 @@
             ],
             "support": {
                 "issues": "https://github.com/theofidry/cpu-core-counter/issues",
-                "source": "https://github.com/theofidry/cpu-core-counter/tree/1.4.1"
+                "source": "https://github.com/theofidry/cpu-core-counter/tree/1.5.0"
             },
             "funding": [
                 {
@@ -6060,7 +5996,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-09-29T22:11:39+00:00"
+            "time": "2026-12-02T09:50:32+00:00"
         },
         {
             "name": "friendsofphp/php-cs-fixer",
@@ -6167,7 +6103,6 @@
             "time": "2026-11-17T18:09:13+00:00"
         },
         {
->>>>>>> d9ea8ff7b51c9e584f45055b0663f532a5226b74
             "name": "nikic/php-parser",
             "version": "v5.10.0",
             "source": {
@@ -7077,7 +7012,7 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {},
+    "stability-flags": [],
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
@@ -7085,6 +7020,6 @@
         "ext-ctype": "*",
         "ext-iconv": "*"
     },
-    "platform-dev": {},
+    "platform-dev": [],
     "plugin-api-version": "2.6.0"
 }
