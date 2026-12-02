@@ -28,7 +28,7 @@
             </tr>
             <tr>
                 <th>Categorie</th>
-                <td>{{ article.categorie }}</td>
+                <td>{{ article.categorie.intitule }}</td>
             </tr>
             <tr>
                 <th>Auteur</th>
@@ -42,10 +42,68 @@
                 <th>Resume</th>
                 <td>{{ article.resume }}</td>
             </tr>
-            <tr>
-                <th>Commentaire</th>
-                <td>{{ article.commentaire }}</td>
-            </tr>
+
+<!-- Affichage des Commentaires -->
+
+			<div>
+				<hr size="4" color="blue">
+				<h5></h5>
+
+
+				{% for commentaire in article.commentaires %}
+					<div class="comment">
+						<div class="row">
+							<hr style="width:100%; height:1px; background-color:#1B4F72 ">
+							<div class="col3">
+								<h5>
+									{{ commentaire.auteur }}
+								</h5>
+							</div>
+							<div class="col">
+								{{ commentaire.contenu |raw }}
+							</div>
+							<br>
+
+						{% else %}
+							<div>
+								<h5>
+									Aucun avis pour le moment sur cet article !
+								</h5>
+							</div>
+
+
+						</div>
+					</div>
+				{% endfor %}
+			</div>
+
+			<!-- Affichage du Formulaire de Commentaire -->
+
+			<div container>
+				<br><br>
+				<h5>
+					Laissez votre Commentaire ici
+				</h5>
+				
+			</div>
+
+			<br><br>
+
+
+			<br><br>
+
+
+
+
+
+
+
+
+
+
+
+
+
         </tbody>
     </table>
 
