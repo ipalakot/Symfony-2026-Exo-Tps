@@ -2,7 +2,7 @@ Travail A Faire
 1) Entity Commentaire:
     - auteur (string)
     - intitlé ((string))
-    -date de creation (date)
+    - date de creation (date)
 
 2) Methods:
     - index()
