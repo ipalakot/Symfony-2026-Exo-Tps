@@ -43,70 +43,24 @@
                 <td>{{ article.resume }}</td>
             </tr>
 
-<!-- Affichage des Commentaires -->
-
-			<div>
-				<hr size="4" color="blue">
-				<h5></h5>
-
-
-				{% for commentaire in article.commentaires %}
-					<div class="comment">
-						<div class="row">
-							<hr style="width:100%; height:1px; background-color:#1B4F72 ">
-							<div class="col3">
-								<h5>
-									{{ commentaire.auteur }}
-								</h5>
-							</div>
-							<div class="col">
-								{{ commentaire.contenu |raw }}
-							</div>
-							<br>
-
-						{% else %}
-							<div>
-								<h5>
-									Aucun avis pour le moment sur cet article !
-								</h5>
-							</div>
-
-
-						</div>
-					</div>
-				{% endfor %}
-			</div>
-
-			<!-- Affichage du Formulaire de Commentaire -->
-
-			<div container>
-				<br><br>
-				<h5>
-					Laissez votre Commentaire ici
-				</h5>
-				
-			</div>
-
-			<br><br>
-
-
-			<br><br>
-
-
-
-
-
-
-
-
-
-
-
-
-
         </tbody>
+
     </table>
 
+
+<!-- Affichage des Commentaires -->
+
+			<!-- Affichage du Formulaire de Commentaire -->
+                <div class="container">
+                    <br><br>
+                    <h5>
+                        Laissez votre Commentaire ici
+                    </h5>
+
+                    {{ form_start(commentaireForm) }}
+                        <button class="btn btn-primary">{{ button_label|default('Enregistrez') }}</button><br><br>
+                    {{ form_end(commentaireForm) }}
+                </div>
 
 
     <a href="{{ path('articles_index') }}">Liste des articles</a>

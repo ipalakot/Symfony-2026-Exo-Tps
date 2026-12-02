@@ -129,7 +129,7 @@ final class ArticleController extends AbstractController
         return $this->render('article/affichage.html.twig', [
             'article' => $article,
   
-            'commentaireForm' => $commentaireForm->createView(),
+            'commentaireForm' => $commentaireForm,
         ]);
     }
 
