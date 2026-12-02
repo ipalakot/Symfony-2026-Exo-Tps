@@ -19,7 +19,11 @@ TAF
     - article/affichage.html.twig
     - Formulaire de Commentaire
 
-5) 
+5) Afficher tous les Commentaires d'un article
+
+6) Dans l'index des articles afficher la somme de Commentaires de chaque article
+
+
     
 
 
