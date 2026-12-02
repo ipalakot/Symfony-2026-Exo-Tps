@@ -1,0 +1,26 @@
+TAF
+1) Entity Commentaire:
+    - Auteur ((string))
+    - date de creation (date)
+    - contenu (Text)
+    => migration de Commentaire
+
+2) Relation
+    - supprimer la proprieté Commentaire dans Article 
+    - Supprimer les Setter() et Getter() de Commentaire
+    - Metrre en Relation avec -> Commentaire
+
+3) Ajouter les Commentaire dans la vue Affichage
+    afficher(){
+        Ajout de Commentaire
+    }
+
+4) Vue Affichage 
+    - article/affichage.html.twig
+    - Formulaire de Commentaire
+
+5) 
+    
+
+
+

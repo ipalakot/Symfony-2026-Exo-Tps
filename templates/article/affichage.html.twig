@@ -4,6 +4,7 @@
 
 {% block body %}
 
+
 <!-- container -->
     <div class="container">
 
@@ -41,13 +42,27 @@
                 <th>Resume</th>
                 <td>{{ article.resume }}</td>
             </tr>
-            <tr>
-                <th>Commentaire</th>
-                <td>{{ article.commentaire }}</td>
-            </tr>
+
         </tbody>
+
     </table>
 
+
+<!-- Affichage des Commentaires -->
+
+			<!-- Affichage du Formulaire de Commentaire -->
+                <div class="container">
+                    <br><br>
+                    <h5>
+                        Laissez votre Commentaire ici
+                    </h5>
+
+                      <div class="container">
+                        {{ form_start(commentaireForm) }}
+                                <button class="btn btn-primary">{{ button_label|default('Enregistrez') }}</button><br><br>
+                        {{ form_end(commentaireForm) }}
+                        </div>
+                </div>
 
 
     <a href="{{ path('articles_index') }}">Liste des articles</a>
