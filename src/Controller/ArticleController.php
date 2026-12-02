@@ -3,8 +3,9 @@
 namespace App\Controller;
 
 use App\Entity\Article;
-use App\Entity\Membre;
 use App\Entity\Categorie;
+use App\Entity\Commentaire;
+use App\Entity\Membre;
 use App\Form\ArticleType;
 use App\Repository\ArticleRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -100,11 +101,34 @@ final class ArticleController extends AbstractController
     }
 
     //Affichage d'un article à partir de sons ID
+    //Affichage des commentaires liés à cet article,
     #[Route('/{id}', name: 'article_affichage', methods: ['GET'])]
-    public function show(Article $article): Response
+    public function afficher(Article $article, Request $request, EntityManagerInterface $manager): Response
     {
+        $commentaire = new Commentaire();
+        $commentaireForm = $this->createFormBuilder($commentaire)
+                                ->add('auteur')
+                                ->add('date')
+                                ->add('contenu')
+                                ->getForm();
+
+        $commentaireForm->handleRequest($request);
+
+        if ($commentaireForm->isSubmitted() && $commentaireForm->isValid()) {
+            //$commentaire->setDate(new \DateTime())
+            $commentaire->setArticle($article);
+
+            $manager->persist($commentaire);
+            $manager->flush();
+            
+            return $this->redirectToRoute('article.affichage', [
+                'id' => $article->getId(),
+            ]);
+        }
+        
         return $this->render('article/affichage.html.twig', [
             'article' => $article,
+             'commentaireForm' => $commentaireForm->createView(),
         ]);
     }
 
