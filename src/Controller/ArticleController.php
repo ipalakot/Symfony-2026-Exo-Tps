@@ -9,6 +9,8 @@ use App\Entity\Commentaire;
 
 use App\Form\ArticleType;
 use App\Repository\ArticleRepository;
+
+
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -103,7 +105,7 @@ final class ArticleController extends AbstractController
 
     //Affichage d'un article à partir de sons ID
     //Affichage des commentaires liés à cet article,
-    #[Route('/{id}', name: 'article_affichage', methods: ['GET', 'POST'])]
+   /* #[Route('/{id}', name: 'article_affichage', methods: ['GET', 'POST'])]
     public function afficher(Article $article, Request $request, EntityManagerInterface $manager): Response
     {
         $commentaire = new Commentaire();
@@ -129,11 +131,22 @@ final class ArticleController extends AbstractController
         
         return $this->render('article/affichage.html.twig', [
             'article' => $article,
-  
             'commentaireForm' => $commentaireForm,
         ]);
     }
+ */
 
+    //Affichage d'un article à partir de son /ID
+    #[Route('/{id}', name: 'article_affichage', methods: ['GET', 'POST'])]
+     public function affichage($id, ArticleRepository $articleRepository): Response
+     {
+        $articles = $articleRepository->find($id); //find($id) 
+            return $this->render ('article/affichage.html.twig', [
+                'controller_name' => 'ArticleController',
+                'articles' => $articles,
+            ]);
+
+     }
 
 
     //Modification d'un Article
@@ -177,4 +190,7 @@ final class ArticleController extends AbstractController
             'form' => $form,
         ]);
     }
+
+
+
 }
