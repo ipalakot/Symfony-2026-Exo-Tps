@@ -15,7 +15,8 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class UserController extends AbstractController
 {
-    public function index(UtilisateurRepository $utilisateurRepository): Response
+      #[Route('/utilisateur', name: 'utilisateur_index', methods: ['GET'])]
+      public function index(UtilisateurRepository $utilisateurRepository): Response
     {
         return $this->render('user/index.html.twig', [
             'controller_name' => 'UtilisateurController',
@@ -23,14 +24,47 @@ final class UserController extends AbstractController
         ]);
     }
 
-
-    #[Route('/{id}', name: 'user_affichage', methods: ['GET'])]
-    public function affichage($id, UserRepository $userpo): Response
+    #[Route('/utilisateurs-2', name: 'utilisateur_index_2', methods: ['GET'])]
+      public function  findby(UtilisateurRepository $utilisateurRepository): Response
     {
-        $user = $userpo->find($id); //find($id)
-        return $this->render('user/affichage.html.twig', [
-            'controller_name' => 'UserController',
-            'user' => $user,
+        $utilisateurs = $utilisateurRepository->findBy(
+            ['noms' => 'Marchal'], 
+            ['id' => 'ASC']);
+
+        return $this->render('user/index.html.twig', [
+            'controller_name' => 'UtilisateurController',
+            'utilisateurs' => $utilisateurs,
         ]);
     }
+
+/*
+    #[Route('/utilisateur/{id}', name: 'utilisateur_show', methods: ['GET'])]
+    public function affichage(Utilisateur $utilisateur): Response
+    {
+        return $this->render('user/affichage.html.twig', [
+            'utilisateur' => $utilisateur,
+        ]);
+    }
+*/
+
+    #[Route('/utilisateur/{id}', name: 'utilisateur_affichage', methods: ['GET'])]
+    public function affichage($id, UtilisateurRepository $utilisateurRepository): Response
+    {
+        $utilisateur = $utilisateurRepository->find($id);
+        return $this->render('user/affichage.html.twig', [
+            'controller_name' => 'UserController',
+            'utilisateur' => $utilisateur,
+        ]);
+    }
+
+    #[Route('/utilisateur/{id}', name: 'utilisateur_affichage', methods: ['GET'])]
+    public function affichage_findOneBy($id, UtilisateurRepository $utilisateurRepository): Response
+    {
+        $utilisateur = $utilisateurRepository->findOneBy(['id' => $id]);
+        return $this->render('user/affichage.html.twig', [
+            'controller_name' => 'UserController',
+            'utilisateur' => $utilisateur,
+        ]);
+    }
+
 }
