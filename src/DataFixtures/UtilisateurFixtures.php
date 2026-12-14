@@ -22,10 +22,10 @@ class UtilisateurFixtures extends Fixture
             $utilisateur->setPrenoms($faker->firstName());
             $utilisateur->setAdresse($faker->address());
             $utilisateur->setDatenaissance(new \DateTime());
-            $utilisateur->setGenre($faker->gender());
+            $utilisateur->setGenre($faker->randomElement(['Homme', 'Femme', 'Autre']));
             $utilisateur->setTelephone('11111111');
             $utilisateur->setMail($faker->email());
-            $utilisateur->setLogin($faker->login()); 
+            $utilisateur->setLogin($faker->userName()); 
 
         // Preparer l'enregistrement dans la BDD
             $manager->persist($utilisateur);
