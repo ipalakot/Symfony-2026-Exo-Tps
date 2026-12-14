@@ -66,7 +66,7 @@ final class UserController extends AbstractController
    
     //Affichage d'un utilisateur avec findOneBy
     #[Route('/utilisateur-3', name: 'utilisateur_affichage_3', methods: ['GET'])]
-    public function affichage_findOneBy($id, UtilisateurRepository $utilisateurRepository): Response
+    public function affichage_findOneBy( UtilisateurRepository $utilisateurRepository): Response
     {
             $utilisateur = $utilisateurRepository->findOneBy(
             ['noms' => 'Chartier', 'prenoms' => 'Joséphine' , 'id' => 51],
