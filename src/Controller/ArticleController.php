@@ -35,13 +35,7 @@ final class ArticleController extends AbstractController
     public function index2(ArticleRepository $articleRepository): Response
     {
        
-        $articles = $articleRepository->findBy(
-        ['prix' => '>= 10'], // Critères de recherche 
-        ['id' => 'ASC'], // Ordre de Tri    
-        ); 
-        return $this->render('article/index.html.twig', [
-            'articles' => $articles,
-        ]);
+        
     }
 
     //Creation d'un article Sans Formaulaire

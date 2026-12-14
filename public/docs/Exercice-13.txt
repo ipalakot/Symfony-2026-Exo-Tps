@@ -1,0 +1,15 @@
+Exo 13 / Trie / 
+- (branch exo 13)
+
+Permettre le trie des classes selon l’ordre suivant :
+
+1.	Article
+    a)	Affiche par ordre croissant (Titre)
+    b)	Affichage en ordre croissant des articles dont le prix est supérieur à 10 €
+    c)	Affiche en ordre croissant (ID / Titre / Adresse / Type / Surface / Prix)
+
+2. Auteurs
+    a)	Affichage en Ordre croissant (ID / Noms / Prénoms / Date)
+
+4.	Catégories
+    Affichage en Ordre croissant (Titre/)
