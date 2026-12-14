@@ -21,12 +21,26 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/articles')]
 final class ArticleController extends AbstractController
 {
+    /*
     //Affichage de tous les articles
     #[Route(name: 'article_index', methods: ['GET'])]
     public function index(ArticleRepository $articleRepository): Response
     {
         return $this->render('article/index.html.twig', [
             'articles' => $articleRepository->findAll(),
+        ]);
+    } */
+
+    //usingFindBy
+    #[Route(name: 'article_index', methods: ['GET'])]
+    public function index2(ArticleRepository $articleRepository): Response
+    {
+       
+        $articles = $articleRepository->findBy(
+        ['prix' => 77.79],
+        ); 
+        return $this->render('article/index.html.twig', [
+            'articles' => $articles,
         ]);
     }
 

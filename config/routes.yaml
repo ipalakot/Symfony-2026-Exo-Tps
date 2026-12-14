@@ -46,7 +46,7 @@ enregistrement:
     methods: GET
 
 users:
-    path: /utilisateur
+    path: /utilisateurs
     controller: App\Controller\UserController::index
     methods: GET
 
