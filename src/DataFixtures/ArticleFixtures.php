@@ -38,7 +38,6 @@ class ArticleFixtures extends Fixture
                 $manager->persist($categorie);
 
 
-
                 for ($i = 0; $i < 10; $i++) {
                     $article = new Article();
                     $article->setTitre($faker->sentence(3));
