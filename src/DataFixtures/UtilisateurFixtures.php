@@ -7,22 +7,25 @@ use App\Entity\Utilisateur;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 
+use Faker;
+
 class UtilisateurFixtures extends Fixture
 {
     public function load(ObjectManager $manager): void
     {
     // Initialiser les données de l'entité Utilisateur
+     $faker = Faker\Factory::create('fr_FR');
         //
             for ($i = 0; $i< 50; $i++) {
             $utilisateur = new Utilisateur();
-            $utilisateur->setNoms('Test');
-            $utilisateur->setPrenoms('Test');
-            $utilisateur->setAdresse('Blv Chestenet');
+            $utilisateur->setNoms($faker->lastName());
+            $utilisateur->setPrenoms($faker->firstName());
+            $utilisateur->setAdresse($faker->address());
             $utilisateur->setDatenaissance(new \DateTime());
-            $utilisateur->setGenre('Masculie');
+            $utilisateur->setGenre($faker->gender());
             $utilisateur->setTelephone('11111111');
-            $utilisateur->setMail('tester@mail.com');
-            $utilisateur->setLogin('testlogin'); 
+            $utilisateur->setMail($faker->email());
+            $utilisateur->setLogin($faker->login()); 
 
         // Preparer l'enregistrement dans la BDD
             $manager->persist($utilisateur);
