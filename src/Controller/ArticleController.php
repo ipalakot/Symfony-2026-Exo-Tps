@@ -5,8 +5,12 @@ namespace App\Controller;
 use App\Entity\Article;
 use App\Entity\Membre;
 use App\Entity\Categorie;
+use App\Entity\Commentaire;
+
 use App\Form\ArticleType;
 use App\Repository\ArticleRepository;
+
+
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -50,7 +54,7 @@ final class ArticleController extends AbstractController
     }
 
     //Creation d'un article avec Formaulaire
-    #[Route('/ajout', name: 'article_enregistrement2', methods: ['GET', 'POST'])]
+    #[Route('/ajout', name: 'article_enregistrement2', methods: ['POST'])]
     public function ajouter(Request $request, EntityManagerInterface $manager): Response
     {
            
@@ -72,7 +76,7 @@ final class ArticleController extends AbstractController
                 ])
                 ->add('prix')
                 ->add('resume')
-                ->add('commentaire')
+               // ->add('commentaire')
 
                 ->getForm();
             
@@ -100,13 +104,50 @@ final class ArticleController extends AbstractController
     }
 
     //Affichage d'un article à partir de sons ID
-    #[Route('/{id}', name: 'article_affichage', methods: ['GET'])]
-    public function show(Article $article): Response
+    //Affichage des commentaires liés à cet article,
+   /* #[Route('/{id}', name: 'article_affichage', methods: ['GET', 'POST'])]
+    public function afficher(Article $article, Request $request, EntityManagerInterface $manager): Response
     {
+        $commentaire = new Commentaire();
+        $commentaireForm = $this->createFormBuilder($commentaire)
+                                ->add('auteur')
+                                ->add('date')
+                                ->add('contenu')
+                                ->getForm();
+
+        $commentaireForm->handleRequest($request);
+
+        if ($commentaireForm->isSubmitted() && $commentaireForm->isValid()) {
+            //$commentaire->setDate(new \DateTime())
+            $commentaire->setArticle($article);
+
+            $manager->persist($commentaire);
+            $manager->flush();
+            
+            return $this->redirectToRoute('article_affichage', [
+                'id' => $article->getId(),
+            ]);
+        }
+        
         return $this->render('article/affichage.html.twig', [
             'article' => $article,
+            'commentaireForm' => $commentaireForm,
         ]);
     }
+ */
+
+    //Affichage d'un article à partir de son /ID
+    #[Route('/{id}', name: 'article_affichage', methods: ['GET', 'POST'])]
+     public function affichage($id, ArticleRepository $articleRepository): Response
+     {
+        $articles = $articleRepository->find($id); //find($id) 
+            return $this->render ('article/affichage.html.twig', [
+                'controller_name' => 'ArticleController',
+                'articles' => $articles,
+            ]);
+
+     }
+
 
     //Modification d'un Article
     #[Route('/{id}/edition', name: 'article_edition', methods: ['GET', 'POST'])]
@@ -149,4 +190,7 @@ final class ArticleController extends AbstractController
             'form' => $form,
         ]);
     }
+
+
+
 }

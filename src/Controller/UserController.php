@@ -22,4 +22,15 @@ final class UserController extends AbstractController
             'utilisateurs' => $utilisateurRepository->findAll(),
         ]);
     }
+
+
+    #[Route('/{id}', name: 'user_affichage', methods: ['GET'])]
+    public function affichage($id, UserRepository $userpo): Response
+    {
+        $user = $userpo->find($id); //find($id)
+        return $this->render('user/affichage.html.twig', [
+            'controller_name' => 'UserController',
+            'user' => $user,
+        ]);
+    }
 }
