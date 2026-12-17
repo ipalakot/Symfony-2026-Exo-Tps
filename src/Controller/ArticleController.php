@@ -21,22 +21,22 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/articles')]
 final class ArticleController extends AbstractController
 {
-    /*
-    //Affichage de tous les articles
+    
+    #[Route(('/articles'), name: 'article_index', methods: ['GET'])]
+      //Affichage de tous les articles
     #[Route(name: 'article_index', methods: ['GET'])]
     public function index(ArticleRepository $articleRepository): Response
     {
         return $this->render('article/index.html.twig', [
             'articles' => $articleRepository->findAll(),
         ]);
-    } */
+    } 
 
     //usingFindBy
-    #[Route(name: 'article_index', methods: ['GET'])]
+    #[Route(('/articles-2'), name: 'article-2_index', methods: ['GET'])]
     public function index2(ArticleRepository $articleRepository): Response
     {
-       
-        $articles = $articleRepository->findBy(
+       $articles = $articleRepository->findBy(
         ['prix' => 77.79],
         ); 
         return $this->render('article/index.html.twig', [
@@ -45,7 +45,7 @@ final class ArticleController extends AbstractController
     }
 
     //Creation d'un article Sans Formaulaire
-    #[Route('/nouveau', name: 'article_enregistrement', methods: ['GET', 'POST'])]
+    #[Route('/articles/nouveau', name: 'article_enregistrement', methods: ['GET', 'POST'])]
     public function creer(Request $request, EntityManagerInterface $manager): Response
     {
         $article = new Article();
@@ -68,7 +68,7 @@ final class ArticleController extends AbstractController
     }
 
     //Creation d'un article avec Formaulaire
-    #[Route('/ajout', name: 'article_enregistrement2', methods: ['POST'])]
+    #[Route('/articles/ajout', name: 'article_enregistrement2', methods: ['POST'])]
     public function ajouter(Request $request, EntityManagerInterface $manager): Response
     {
            
@@ -151,7 +151,7 @@ final class ArticleController extends AbstractController
  */
 
     //Affichage d'un article à partir de son /ID
-    #[Route('/{id}', name: 'article_affichage', methods: ['GET', 'POST'])]
+    #[Route('/articles/{id}', name: 'article_affichage', methods: ['GET', 'POST'])]
      public function affichage($id, ArticleRepository $articleRepository): Response
      {
         $articles = $articleRepository->find($id); //find($id) 
@@ -164,7 +164,7 @@ final class ArticleController extends AbstractController
 
 
     //Modification d'un Article
-    #[Route('/{id}/edition', name: 'article_edition', methods: ['GET', 'POST'])]
+    #[Route('/articles/{id}/edition', name: 'article_edition', methods: ['GET', 'POST'])]
     public function editer(Request $request, Article $article, EntityManagerInterface $manager): Response
     {
                  
@@ -198,7 +198,7 @@ final class ArticleController extends AbstractController
              return $this->redirectToRoute('article_index', [], Response::HTTP_SEE_OTHER);
         }
 
-        // 7.  renvoyer le formulaire à la vue pour l'affichage
+    // 7.  renvoyer le formulaire à la vue pour l'affichage
         return $this->render('article/edition.html.twig', [
             'article' => $article,
             'form' => $form,
