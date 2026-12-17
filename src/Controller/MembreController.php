@@ -22,7 +22,7 @@ final class MembreController extends AbstractController
             'membres' => $membreRepository->findAll(),
         ]);
     }
-
+/*
     // Ajout des membres
     #[Route('/nouveau', name: 'membres_nouveau', methods: ['GET', 'POST'])]
     public function nouveau(Request $request, EntityManagerInterface $entityManager): Response
@@ -105,4 +105,25 @@ final class MembreController extends AbstractController
             'membres' => $membreRepository->findAll(),
         ]);
     }
+}
+ */
+// Affichage des auteurs en ordre croissant (ID / Noms / Prénoms / Date)
+
+#[Route('/membres-2', name: 'membres_index_2', methods: ['GET'])]
+public function liste2(MembreRepository $membreRepository): Response
+{
+    $membres = $membreRepository->findBy(
+        [],
+        [
+            'id' => 'ASC',
+            'noms' => 'ASC',
+            'prenoms' => 'ASC',
+            'datemploi' => 'ASC'
+        ]
+    );
+
+    return $this->render('membre/liste.html.twig', [
+        'membres' => $membres,
+    ]);
+}
 }

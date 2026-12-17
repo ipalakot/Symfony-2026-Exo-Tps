@@ -21,9 +21,9 @@ class UtilisateurFixtures extends Fixture
             $utilisateur->setNoms($faker->lastName());
             $utilisateur->setPrenoms($faker->firstName());
             $utilisateur->setAdresse($faker->address());
-            $utilisateur->setDatenaissance($faker->dateTimeBetween('now', '+80 years'));
+            $utilisateur->setDatenaissance(new \DateTime());
             $utilisateur->setGenre($faker->randomElement(['Homme', 'Femme', 'Autre']));
-            $utilisateur->setTelephone($faker->mobileNumber());
+            $utilisateur->setTelephone('11111111');
             $utilisateur->setMail($faker->email());
             $utilisateur->setLogin($faker->userName()); 
 

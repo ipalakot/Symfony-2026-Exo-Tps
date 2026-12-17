@@ -6,7 +6,7 @@ use App\Entity\Article;
 use App\Entity\Membre;
 use App\Entity\Categorie;
 use App\Entity\Commentaire;
-
+use App\Repository\CategorieRepository;
 use App\Form\ArticleType;
 use App\Repository\ArticleRepository;
 
@@ -43,7 +43,7 @@ final class ArticleController extends AbstractController
             'articles' => $articles,
         ]);
     }
-
+/*
     //Creation d'un article Sans Formaulaire
     #[Route('/articles/nouveau', name: 'article_enregistrement', methods: ['GET', 'POST'])]
     public function creer(Request $request, EntityManagerInterface $manager): Response
@@ -206,5 +206,84 @@ final class ArticleController extends AbstractController
     }
 
 
+
+
+
+
+      // Affichage des articles avec findBy par ordre croissant de titre
+
+#[Route('/articles-2', name: 'article_index_2', methods: ['GET'])]
+public function index2(ArticleRepository $articleRepository): Response
+{
+    $articles = $articleRepository->findBy(
+        [],                 // Critères de recherche : aucun
+        ['titre' => 'ASC'], // Ordre de tri croissant
+        10,                 // Limit : maximum 10 articles
+        2                   // Offset : ignorer les 2 premiers articles
+    );
+
+    return $this->render('article/index.html.twig', [
+        'controller_name' => 'ArticleController',
+        'articles' => $articles,
+    ]);
+}
+
+
+ // Affichage des articles avec createQueryBuilder par ordre croissant donc le prix est sup a 10
+ // car signe sup ce fait uniquement avec le createQueryBuilder
+
+#[Route('/articles-3', name: 'article_index_3', methods: ['GET'])]
+public function index3(ArticleRepository $articleRepository): Response
+{
+    $articles = $articleRepository->createQueryBuilder('article')
+        ->where('article.prix > 10')
+        ->orderBy('article.prix', 'ASC')
+        ->getQuery()
+        ->getResult();
+
+    return $this->render('article/index.html.twig', [
+        'controller_name' => 'ArticleController',
+        'articles' => $articles,
+    ]);
+}
+
+// Affiche en ordre croissant (ID / Titre / Catégorie / Prix)
+
+#[Route('/articles-4', name: 'article_index_4', methods: ['GET'])]
+public function index4(ArticleRepository $articleRepository): Response
+{
+    $articles = $articleRepository->findBy(
+        [], 
+        [
+            'id' => 'ASC',
+            'titre' => 'ASC',
+            'categorie' => 'ASC',
+            'prix' => 'ASC'
+        ]
+    );
+
+    return $this->render('article/index.html.twig', [
+        'controller_name' => 'ArticleController',
+        'articles' => $articles,
+    ]);
+}
+
+
+// Affichage des catégories en ordre croissant (Titre)
+
+#[Route('/categories-2', name: 'categorie_index_2', methods: ['GET'])]
+public function liste2(CategorieRepository $categorieRepository): Response
+{
+    $categories = $categorieRepository->findBy(
+        [],
+        [
+            'intitule' => 'ASC'
+        ]
+    );
+
+    return $this->render('categorie/index.html.twig', [
+        'categories' => $categories,
+    ]);
+}
 
 }

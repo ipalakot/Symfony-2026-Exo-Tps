@@ -24,17 +24,14 @@ final class UserController extends AbstractController
         ]);
     }
 
-   // Recherche par FindBY
-   #[Route('/utilisateurs-2', name: 'utilisateur_index_2', methods: ['GET'])]
+    #[Route('/utilisateur2', name: 'utilisateur_index2', methods: ['GET'])]
       public function  findby(UtilisateurRepository $utilisateurRepository): Response
     {
-        $utilisateurs = $utilisateurRepository->findBy(
-            ['noms' => 'Marchal'], 
-            ['id' => 'ASC']);
+        $utlisateurs = $utilisateurRepository->findBy(['noms' => 'Pierre*'], ['prenoms' => 'ASC']);
 
         return $this->render('user/index.html.twig', [
             'controller_name' => 'UtilisateurController',
-            'utilisateurs' => $utilisateurs,
+            'utilisateurs' => $utilisateurRepository->findAll(),
         ]);
     }
 
@@ -48,7 +45,7 @@ final class UserController extends AbstractController
     }
 */
 
-    #[Route('/utilisateur/{id}', name: 'utilisateur_affichage3', methods: ['GET'])]
+    #[Route('/utilisateur/{id}', name: 'utilisateur_affichage', methods: ['GET'])]
     public function affichage($id, UtilisateurRepository $utilisateurRepository): Response
     {
         $utilisateur = $utilisateurRepository->find($id);
@@ -58,8 +55,7 @@ final class UserController extends AbstractController
         ]);
     }
 
-    // Recherche par FindOneBY
-    #[Route('/utilisateurs-3', name: 'utilisateur_affichage3', methods: ['GET'])]
+    #[Route('/utilisateur/{id}', name: 'utilisateur_affichage', methods: ['GET'])]
     public function affichage_findOneBy($id, UtilisateurRepository $utilisateurRepository): Response
     {
         $utilisateur = $utilisateurRepository->findOneBy(['id' => $id]);
@@ -69,26 +65,62 @@ final class UserController extends AbstractController
         ]);
     }
 
-    // Recherche par v.	FINDBYX($VALEUR)
-    #[Route('/utilisateurs-4', name: 'utilisateur_affichage3', methods: ['GET'])]
-    public function affichage_findByNoms(UtilisateurRepository $utilisateurRepository): Response
+}
+ 
+/*
+    //Affichage de la liste des utilisateurs avec findBy
+    #[Route('/utilisateurs-2', name: 'utilisateur_index_2', methods: ['GET'])]
+      public function  index2(UtilisateurRepository $utilisateurRepository): Response
     {
-        $utilisateurs = $utilisateurRepository->findByNoms('Hardy');
+        $utilisateurs = $utilisateurRepository->findBy(
+            ['noms' => 'Chartier', 'prenoms' => 'Joséphine', ''], // Critères de recherche 
+            //['noms' => 'Chartier', 'prenoms' => 'Joséphine'], 
+            ['id' => 'ASC'], // Ordre de Tri
+            10, // Limit
+            2  // Offset
+         );
         return $this->render('user/index.html.twig', [
-            'controller_name' => 'UserController',
+            'controller_name' => 'UtilisateurController',
             'utilisateurs' => $utilisateurs,
+        ]);
+
+    }
+
+
+    #[Route('/utilisateur/{id}', name: 'utilisateur_show', methods: ['GET'])]
+    public function affichage(Utilisateur $utilisateur): Response
+    {
+        return $this->render('user/affichage.html.twig', [
+            'utilisateur' => $utilisateur,
         ]);
     }
 
-    // Recherche par v.	FINDONEBYX($VALEUR)
-    #[Route('/utilisateurs-5', name: 'utilisateur5_affichage', methods: ['GET'])]
-    public function affichage_findOneByNoms(UtilisateurRepository $utilisateurRepository): Response
+
+    //Affichage d'un utilisateur avec find
+    #[Route('/utilisateur/{id}', name: 'utilisateur_affichage', methods: ['GET'])]
+    public function affichage($id, UtilisateurRepository $utilisateurRepository): Response
     {
-        $utilisateurs = $utilisateurRepository->findByNoms('Hardy');
-        return $this->render('user/index.html.twig', [
+        $utilisateur = $utilisateurRepository->find($id);
+        return $this->render('user/affichage.html.twig', [
             'controller_name' => 'UserController',
-            'utilisateurs' => $utilisateurs,
+            'utilisateur' => $utilisateur,
+        ]);
+    }
+   
+    //Affichage d'un utilisateur avec findOneBy
+    #[Route('/utilisateur-3', name: 'utilisateur_affichage_3', methods: ['GET'])]
+    public function affichage_findOneBy( UtilisateurRepository $utilisateurRepository): Response
+    {
+            $utilisateur = $utilisateurRepository->findOneBy(
+            ['noms' => 'Chartier', 'prenoms' => 'Joséphine' , 'id' => 51],
+         
+            
+        );
+        return $this->render('user/affichage.html.twig', [
+            'controller_name' => 'UserController',
+            'utilisateur' => $utilisateur,
         ]);
     }
 
 }
+    */
