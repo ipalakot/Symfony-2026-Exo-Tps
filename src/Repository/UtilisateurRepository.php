@@ -24,24 +24,49 @@ class UtilisateurRepository extends ServiceEntityRepository
     }
 
 
-
-
     /**
+    * rechercher les utilisateurs par nom
     * @return Utilisateur[] Returns an array of Utilisateur objects
      */
-    public function findByExampleField($value): array
+    public function findByPrenoms(): array
     {
+        return $this->createQueryBuilder('u')   // Création d'un QueryBuilder pour l'entité Utilisateur
+            ->select('u')                       // Sélection de l'entité Utilisateur
+            ->where('u.noms IS NOT NULL')       // Critère de recherche
+            ->andWhere('u.noms = :val')         // Critère de recherche
+            ->setParameter('val', 'Pichon')     // Valeur du paramètre
+            ->orderBy('u.noms', 'ASC')          // Ordre de tri
+            ->getQuery()                        // Récupération de la requête
+            ->getResult();                      // Exécution de la requête et récupération des résultats
+    }
+
+    /**
+     * Afficher les utilisers par nom /
+     * @return Utilisateur[] Returns an array of Utilisateur objects
+     */
+    public function findNoms_ASC(){
+    
         return $this->createQueryBuilder('u')
-            ->andWhere('u.exampleField = :val')
-            ->setParameter('val', $value)
-            ->orderBy('u.id', 'ASC')
-            ->setMaxResults(10)
+            ->select('u')
+            ->orderBy('u.noms', 'ASC')
             ->getQuery()
-            ->getResult()
-        ;
+            ->getResult();    
     }
 
 
+    
+    /**
+     * Afficher les utilisers par nom /
+     * @return Utilisateur[] Returns an array of Utilisateur objects
+     */
+    public function findPrenoms_ASC(){
+    
+        return $this->createQueryBuilder('u')
+            ->select('u')
+            ->orderBy('u.prenoms', 'ASC')
+            ->getQuery()
+            ->getResult();    
+    }
 
 //    /**
 //     * @return Utilisateur[] Returns an array of Utilisateur objects

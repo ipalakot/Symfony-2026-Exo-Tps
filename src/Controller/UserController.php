@@ -82,15 +82,26 @@ final class UserController extends AbstractController
     #[Route('/utilisateurs-4', name: 'utilisateur_affichage3', methods: ['GET'])]
     public function affichage_findByNoms(UtilisateurRepository $utilisateurRepository): Response
     {
-        $utilisateurs = $utilisateurRepository->findByNoms('Hardy');
+        $utilisateurs = $utilisateurRepository->findByNoms('Renaud');
         return $this->render('user/index.html.twig', [
             'controller_name' => 'UserController',
             'utilisateurs' => $utilisateurs, 
         ]);
     }
 
+   // Recherche par v.	Query 
+    #[Route('/utilisateurs-5', name: 'utilisateur_liste_', methods: ['GET'])]
+    public function affichage_findByPrenomss(UtilisateurRepository $utilisateurRepository): Response
+    {
+        $utilisateurs = $utilisateurRepository->findByPrenoms();
+        return $this->render('user/index.html.twig', [
+            'controller_name' => 'UserController',
+            'utilisateurs' => $utilisateurs,
+        ]);
+    }
+
     // Recherche par v.	FINDONEBYX($VALEUR) 
-    #[Route('/utilisateurs-5', name: 'utilisateur5_affichage', methods: ['GET'])]
+    #[Route('/utilisateurs-6', name: 'utilisateur6_affichage', methods: ['GET'])]
     public function findByPrenoms(UtilisateurRepository $utilisateurRepository): Response
     {
         $utilisateurs = $utilisateurRepository->findByPrenoms();
@@ -99,5 +110,31 @@ final class UserController extends AbstractController
             'utilisateurs' => $utilisateurs,
         ]);
     }
+
+    // recherche par Noms ASC
+    #[Route('/utilisateurs-7', name: 'utilisateur_index_noms_asc', methods: ['GET'])]
+    public function findNoms_ASC(UtilisateurRepository $utilisateurRepository): Response
+    {
+        $utilisateurs = $utilisateurRepository->findNoms_ASC();
+        return $this->render('user/index.html.twig', [
+            'controller_name' => 'UserController',
+            'utilisateurs' => $utilisateurs,
+        ]);
+    }
+
+
+        // recherche par Prenoms ASC
+    #[Route('/utilisateurs-8', name: 'utilisateur_index_prenoms_asc', methods: ['GET'])]
+    public function findPrenoms_ASC(UtilisateurRepository $utilisateurRepository): Response
+    {
+        $utilisateurs = $utilisateurRepository->findPrenoms_ASC();
+        return $this->render('user/index.html.twig', [
+            'controller_name' => 'UserController',
+            'utilisateurs' => $utilisateurs,
+        ]);
+    }
+
+
+
 
 }
