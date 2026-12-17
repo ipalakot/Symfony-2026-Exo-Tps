@@ -39,6 +39,7 @@ class UtilisateurRepository extends ServiceEntityRepository
             ->getQuery()                        // Récupération de la requête
             ->getResult();                      // Exécution de la requête et récupération des résultats
     }
+    
 
     /**
      * Afficher les utilisers par nom /
@@ -52,6 +53,7 @@ class UtilisateurRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();    
     }
+    
 
 
     
@@ -67,6 +69,20 @@ class UtilisateurRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();    
     }
+
+        /**
+     * Afficher les utilisers par Age ASC/
+     * @return Utilisateur[] Returns an array of Utilisateur objects
+     */
+    public function findAge_ASC(){
+    
+        return $this->createQueryBuilder('u')
+            ->select('u')
+            ->orderBy('u.datenaissance', 'ASC')
+            ->getQuery()
+            ->getResult();    
+    }
+
 
 //    /**
 //     * @return Utilisateur[] Returns an array of Utilisateur objects

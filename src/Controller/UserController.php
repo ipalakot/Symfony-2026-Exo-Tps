@@ -123,11 +123,22 @@ final class UserController extends AbstractController
     }
 
 
-        // recherche par Prenoms ASC
+    // recherche par Prenoms ASC
     #[Route('/utilisateurs-8', name: 'utilisateur_index_prenoms_asc', methods: ['GET'])]
     public function findPrenoms_ASC(UtilisateurRepository $utilisateurRepository): Response
     {
         $utilisateurs = $utilisateurRepository->findPrenoms_ASC();
+        return $this->render('user/index.html.twig', [
+            'controller_name' => 'UserController',
+            'utilisateurs' => $utilisateurs,
+        ]);
+    }
+
+  // recherche par Prenoms ASC
+    #[Route('/utilisateurs-9', name: 'utilisateur_index_age_asc', methods: ['GET'])]
+    public function findAge_ASC(UtilisateurRepository $utilisateurRepository): Response
+    {
+        $utilisateurs = $utilisateurRepository->findAge_ASC();
         return $this->render('user/index.html.twig', [
             'controller_name' => 'UserController',
             'utilisateurs' => $utilisateurs,

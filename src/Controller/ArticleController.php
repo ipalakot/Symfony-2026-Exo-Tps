@@ -200,6 +200,30 @@ final class ArticleController extends AbstractController
         ]);
     }
 
+    
+    // Trie par Titre ASC
+    #[Route('/articles-titre-asc', name: 'article_index_titre_asc', methods: ['GET'])]
+    public function findTrietitre_ASC(ArticleRepository $articleRepository, Request $request): Response
+    {
+        $articles = $articleRepository->findTriecategorie_ASC();
+        return $this->render('article/index.html.twig', [
+            'controller_name' => 'ArticleController',
+            'articles' => $articles,
+        ]);
+    }
+
+
+    // Trie par categorie ASC
+    #[Route('/articles-categorie', name: 'article_index_categorie_asc', methods: ['GET'])]
+    public function findTriecategorie_ASC(ArticleRepository $articleRepository, Request $request): Response
+    {
+        $articles = $articleRepository->findTriecategorie_ASC();
+        return $this->render('article/index.html.twig', [
+            'controller_name' => 'ArticleController',
+            'articles' => $articles,
+        ]);
+    }
+
 
 
 }
