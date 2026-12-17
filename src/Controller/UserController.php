@@ -79,4 +79,27 @@ final class UserController extends AbstractController
         ]);
     }
 
+
+    //Affichage d'un utilisateur avec findBy($valeur)
+    #[Route('/utilisateur-4', name: 'utilisateur_affichage_4', methods: ['GET'])]
+    public function affichage_findByNoms( UtilisateurRepository $utilisateurRepository): Response
+    {
+            $utilisateurs = $utilisateurRepository->findByNoms('Barbier' );
+        return $this->render('user/index.html.twig', [
+            'controller_name' => 'UserController',
+            'utilisateurs' => $utilisateurs,
+        ]);
+    }
+
+    //Affichage d'un utilisateur avec findOneBy($valeur)
+    #[Route('/utilisateur-5', name: 'utilisateur_affichage_5', methods: ['GET'])]
+    public function affichage_findOneByNoms( UtilisateurRepository $utilisateurRepository): Response
+    {
+            $utilisateurs = $utilisateurRepository->findOneByNoms('Barbier' );
+        return $this->render('user/affichage.html.twig', [
+            'controller_name' => 'UserController',
+            'utilisateurs' => $utilisateurs,
+        ]);
+    }
+
 }
