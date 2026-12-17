@@ -16,6 +16,39 @@ class UtilisateurRepository extends ServiceEntityRepository
         parent::__construct($registry, Utilisateur::class);
     }
 
+
+    /**
+     * Tri des articles par titre spécifique
+     * @return utilisateur[] Returns an array of Articles objects
+     */
+    public function findByPrenoms(): array
+    {
+        return $this->createQueryBuilder('a')
+            ->select('a')
+            ->where('a.noms IS NOT NULL')
+            ->andWhere('a.noms = :val')
+            ->setParameter('val', 'Georges')
+            ->orderBy('a.noms', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
+
+    /**
+     * Tri des articles par titre en ordre croissant
+     * @return utilisateur[] Returns an array of Articless objects
+     */
+    public function findNoms_ASC()
+    {
+        return $this->createQueryBuilder('a')
+            ->select('a')
+            ->orderBy('a.noms', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
+
+
 //    /**
 //     * @return Utilisateur[] Returns an array of Utilisateur objects
 //     */
@@ -40,4 +73,9 @@ class UtilisateurRepository extends ServiceEntityRepository
 //            ->getOneOrNullResult()
 //        ;
 //    }
+
+
+
+
+
 }

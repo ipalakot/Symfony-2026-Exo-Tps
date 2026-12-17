@@ -91,9 +91,32 @@ final class UserController extends AbstractController
 
     // Recherche par v.	FINDONEBYX($VALEUR) 
     #[Route('/utilisateurs-5', name: 'utilisateur5_affichage', methods: ['GET'])]
-    public function affichage_findOneByNoms(UtilisateurRepository $utilisateurRepository): Response
+    public function findByPrenoms(UtilisateurRepository $utilisateurRepository): Response
+    {
+        $utilisateurs = $utilisateurRepository->findByPrenoms();
+        return $this->render('user/index.html.twig', [
+            'controller_name' => 'UserController',
+            'utilisateurs' => $utilisateurs,
+        ]);
+    }
+
+    // Recherche par v.	Query 
+    #[Route('/utilisateurs-6', name: 'utilisateur_liste_6', methods: ['GET'])]
+    public function affichage_findByNomss(UtilisateurRepository $utilisateurRepository): Response
     {
         $utilisateurs = $utilisateurRepository->findByNoms('Hardy');
+        return $this->render('user/index.html.twig', [
+            'controller_name' => 'UserController',
+            'utilisateurs' => $utilisateurs,
+        ]);
+    }
+
+
+    // Recherche par Noms Ascendant
+    #[Route('/utilisateurs-7', name: 'utilisateur_liste_7', methods: ['GET'])]
+    public function findNoms_ASC(UtilisateurRepository $utilisateurRepository): Response
+    {
+        $utilisateurs = $utilisateurRepository->findNoms_ASC();
         return $this->render('user/index.html.twig', [
             'controller_name' => 'UserController',
             'utilisateurs' => $utilisateurs,
