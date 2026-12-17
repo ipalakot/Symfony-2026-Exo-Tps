@@ -18,18 +18,23 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route('/articles')]
 final class ArticleController extends AbstractController
 {
     
+<<<<<<< HEAD
     #[Route(('/articles'), name: 'article_index', methods: ['GET'])]
       //Affichage de tous les articles
     #[Route(name: 'article_index', methods: ['GET'])]
+=======
+    //Affichage de tous les articles
+    #[Route('/articles', name: 'article_index', methods: ['GET'])]
+>>>>>>> e71e7a63e84e9ed92eaf237c7c6c6a0391eee902
     public function index(ArticleRepository $articleRepository): Response
     {
         return $this->render('article/index.html.twig', [
             'articles' => $articleRepository->findAll(),
         ]);
+<<<<<<< HEAD
     } 
 
     //usingFindBy
@@ -38,6 +43,18 @@ final class ArticleController extends AbstractController
     {
        $articles = $articleRepository->findBy(
         ['prix' => 77.79],
+=======
+    }
+
+    //usingFindBy
+    #[Route('/articles-2', name: 'article_index', methods: ['GET'])]
+    public function index2(ArticleRepository $articleRepository): Response
+    {
+       
+        $articles = $articleRepository->findBy(
+        ['prix' => '>= 10'], // Critères de recherche 
+        ['id' => 'ASC'], // Ordre de Tri    
+>>>>>>> e71e7a63e84e9ed92eaf237c7c6c6a0391eee902
         ); 
         return $this->render('article/index.html.twig', [
             'articles' => $articles,
@@ -45,7 +62,11 @@ final class ArticleController extends AbstractController
     }
 
     //Creation d'un article Sans Formaulaire
+<<<<<<< HEAD
     #[Route('/articles/nouveau', name: 'article_enregistrement', methods: ['GET', 'POST'])]
+=======
+    #[Route('articles/nouveau', name: 'article_enregistrement', methods: ['GET', 'POST'])]
+>>>>>>> e71e7a63e84e9ed92eaf237c7c6c6a0391eee902
     public function creer(Request $request, EntityManagerInterface $manager): Response
     {
         $article = new Article();
@@ -151,7 +172,11 @@ final class ArticleController extends AbstractController
  */
 
     //Affichage d'un article à partir de son /ID
+<<<<<<< HEAD
     #[Route('/articles/{id}', name: 'article_affichage', methods: ['GET', 'POST'])]
+=======
+    #[Route('articles/{id}', name: 'article_affichage', methods: ['GET', 'POST'])]
+>>>>>>> e71e7a63e84e9ed92eaf237c7c6c6a0391eee902
      public function affichage($id, ArticleRepository $articleRepository): Response
      {
         $articles = $articleRepository->find($id); //find($id) 
