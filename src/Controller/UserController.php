@@ -25,9 +25,9 @@ final class UserController extends AbstractController
         ]);
     }
 
-    //Affichage de la liste des utilisateurs avec findBy
-    #[Route('/utilisateurs-2', name: 'utilisateur_index_2', methods: ['GET'])]
-      public function  index2(UtilisateurRepository $utilisateurRepository): Response
+   // Recherche par FindBY
+   #[Route('/utilisateurs-2', name: 'utilisateur_index_2', methods: ['GET'])]
+      public function  findby(UtilisateurRepository $utilisateurRepository): Response
     {
         $utilisateurs = $utilisateurRepository->findBy(
             ['noms' => 'Chartier', 'prenoms' => 'Joséphine', ''], // Critères de recherche 
@@ -53,8 +53,7 @@ final class UserController extends AbstractController
     }
 */
 
-    //Affichage d'un utilisateur avec find
-    #[Route('/utilisateur/{id}', name: 'utilisateur_affichage', methods: ['GET'])]
+    #[Route('/utilisateur/{id}', name: 'utilisateur_affichage3', methods: ['GET'])]
     public function affichage($id, UtilisateurRepository $utilisateurRepository): Response
     {
         $utilisateur = $utilisateurRepository->find($id);
@@ -63,10 +62,10 @@ final class UserController extends AbstractController
             'utilisateur' => $utilisateur,
         ]);
     }
-   
-    //Affichage d'un utilisateur avec findOneBy
-    #[Route('/utilisateur-3', name: 'utilisateur_affichage_3', methods: ['GET'])]
-    public function affichage_findOneBy( UtilisateurRepository $utilisateurRepository): Response
+
+    // Recherche par FindOneBY
+    #[Route('/utilisateurs-3', name: 'utilisateur_affichage3', methods: ['GET'])]
+    public function affichage_findOneBy($id, UtilisateurRepository $utilisateurRepository): Response
     {
             $utilisateur = $utilisateurRepository->findOneBy(
             ['noms' => 'Chartier', 'prenoms' => 'Joséphine' , 'id' => 51],
@@ -79,24 +78,23 @@ final class UserController extends AbstractController
         ]);
     }
 
-
-    //Affichage d'un utilisateur avec findBy($valeur)
-    #[Route('/utilisateur-4', name: 'utilisateur_affichage_4', methods: ['GET'])]
-    public function affichage_findByNoms( UtilisateurRepository $utilisateurRepository): Response
+    // Recherche par v.	FINDBYX($VALEUR)
+    #[Route('/utilisateurs-4', name: 'utilisateur_affichage3', methods: ['GET'])]
+    public function affichage_findByNoms(UtilisateurRepository $utilisateurRepository): Response
     {
-            $utilisateurs = $utilisateurRepository->findByNoms('Barbier' );
+        $utilisateurs = $utilisateurRepository->findByNoms('Hardy');
         return $this->render('user/index.html.twig', [
             'controller_name' => 'UserController',
-            'utilisateurs' => $utilisateurs,
+            'utilisateurs' => $utilisateurs, 
         ]);
     }
 
-    //Affichage d'un utilisateur avec findOneBy($valeur)
-    #[Route('/utilisateur-5', name: 'utilisateur_affichage_5', methods: ['GET'])]
-    public function affichage_findOneByNoms( UtilisateurRepository $utilisateurRepository): Response
+    // Recherche par v.	FINDONEBYX($VALEUR) 
+    #[Route('/utilisateurs-5', name: 'utilisateur5_affichage', methods: ['GET'])]
+    public function findByPrenoms(UtilisateurRepository $utilisateurRepository): Response
     {
-            $utilisateurs = $utilisateurRepository->findOneByNoms('Barbier' );
-        return $this->render('user/affichage.html.twig', [
+        $utilisateurs = $utilisateurRepository->findByPrenoms();
+        return $this->render('user/index.html.twig', [
             'controller_name' => 'UserController',
             'utilisateurs' => $utilisateurs,
         ]);
